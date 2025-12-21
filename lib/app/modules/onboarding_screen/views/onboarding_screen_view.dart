@@ -5,19 +5,24 @@ import 'package:get/get.dart';
 import '../controllers/onboarding_screen_controller.dart';
 
 class OnboardingScreenView extends GetView<OnboardingScreenController> {
-  const OnboardingScreenView({super.key});
+   OnboardingScreenView({super.key});
   @override
+  final PageController pageController = PageController();
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('OnboardingScreenView'),
-        centerTitle: true,
-      ),
-      body: const Center(
-        child: Text(
-          'OnboardingScreenView is working',
-          style: TextStyle(fontSize: 20),
-        ),
+      body: Stack(
+        children: [
+          PageView.builder(
+            itemCount: controller.currentPage.value,
+              controller: pageController,
+              onPageChanged: (index){
+                controller.currentPage.value = index;
+              },
+              itemBuilder:(context, index){
+                return controller.screenList[index];
+              }
+          ),
+        ],
       ),
     );
   }

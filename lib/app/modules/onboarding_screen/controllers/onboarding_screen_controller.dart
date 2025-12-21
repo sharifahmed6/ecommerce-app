@@ -1,23 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class OnboardingScreenController extends GetxController {
-  //TODO: Implement OnboardingScreenController
+ final currentPage = 0.obs;
+ final List<Widget> screenList = [
+   Text(''),
+   Text('2'),
+   Text('3'),
+ ];
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
