@@ -6,14 +6,14 @@ import '../controllers/onboarding_screen_controller.dart';
 
 class OnboardingScreenView extends GetView<OnboardingScreenController> {
    OnboardingScreenView({super.key});
-  @override
   final PageController pageController = PageController();
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
+        alignment: Alignment.center,
         children: [
           PageView.builder(
-            itemCount: controller.currentPage.value,
+            itemCount: controller.screenList.length,
               controller: pageController,
               onPageChanged: (index){
                 controller.currentPage.value = index;
