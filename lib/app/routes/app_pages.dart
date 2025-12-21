@@ -1,0 +1,76 @@
+import 'package:get/get.dart';
+
+import '../modules/auth/choose_store_name/bindings/auth_choose_store_name_binding.dart';
+import '../modules/auth/choose_store_name/views/auth_choose_store_name_view.dart';
+import '../modules/auth/forgot_otp_verify/bindings/auth_forgot_otp_verify_binding.dart';
+import '../modules/auth/forgot_otp_verify/views/auth_forgot_otp_verify_view.dart';
+import '../modules/auth/forgot_password/bindings/auth_forgot_password_binding.dart';
+import '../modules/auth/forgot_password/views/auth_forgot_password_view.dart';
+import '../modules/auth/gmail_selected_screen/bindings/auth_gmail_selected_screen_binding.dart';
+import '../modules/auth/gmail_selected_screen/views/auth_gmail_selected_screen_view.dart';
+import '../modules/auth/login_screen/bindings/auth_login_screen_binding.dart';
+import '../modules/auth/login_screen/views/auth_login_screen_view.dart';
+import '../modules/auth/signup_screen/bindings/auth_signup_screen_binding.dart';
+import '../modules/auth/signup_screen/views/auth_signup_screen_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
+import '../modules/onboarding_screen/bindings/onboarding_screen_binding.dart';
+import '../modules/onboarding_screen/views/onboarding_screen_view.dart';
+import '../modules/splash_screen/bindings/splash_screen_binding.dart';
+import '../modules/splash_screen/views/splash_screen_view.dart';
+
+part 'app_routes.dart';
+
+class AppPages {
+  AppPages._();
+
+  static const INITIAL = Routes.HOME;
+
+  static final routes = [
+    GetPage(
+      name: _Paths.HOME,
+      page: () => const HomeView(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.SPLASH_SCREEN,
+      page: () => const SplashScreenView(),
+      binding: SplashScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.ONBOARDING_SCREEN,
+      page: () => const OnboardingScreenView(),
+      binding: OnboardingScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_LOGIN_SCREEN,
+      page: () => const AuthLoginScreenView(),
+      binding: AuthLoginScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_SIGNUP_SCREEN,
+      page: () => const AuthSignupScreenView(),
+      binding: AuthSignupScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_GMAIL_SELECTED_SCREEN,
+      page: () => const AuthGmailSelectedScreenView(),
+      binding: AuthGmailSelectedScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_CHOOSE_STORE_NAME,
+      page: () => const AuthChooseStoreNameView(),
+      binding: AuthChooseStoreNameBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_FORGOT_PASSWORD,
+      page: () => const AuthForgotPasswordView(),
+      binding: AuthForgotPasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_FORGOT_OTP_VERIFY,
+      page: () => const AuthForgotOtpVerifyView(),
+      binding: AuthForgotOtpVerifyBinding(),
+    ),
+  ];
+}
