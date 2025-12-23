@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:mhd221_app/app/routes/app_pages.dart';
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       designSize: const Size(360, 690),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context,child) {
+      builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
@@ -25,12 +26,44 @@ class MyApp extends StatelessWidget {
               backgroundColor: Colors.white,
               elevation: 0,
               scrolledUnderElevation: 0,
-            )
+              systemOverlayStyle: SystemUiOverlayStyle(
+                statusBarColor: Colors.white,
+                statusBarBrightness: Brightness.light,
+                statusBarIconBrightness: Brightness.dark,
+              ),
+            ),
+            inputDecorationTheme: InputDecorationThemeData(
+              contentPadding: EdgeInsets.all(16.w),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(11.r),
+                borderSide: BorderSide(
+                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(11.r),
+                borderSide: BorderSide(
+                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(11.r),
+                borderSide: BorderSide(
+                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                ),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(11.r),
+                borderSide: BorderSide(color: Colors.red),
+              ),
+              filled: true,
+              fillColor: Colors.transparent,
+            ),
           ),
-         initialRoute: AppPages.INITIAL,
+          initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
         );
-      }
+      },
     );
   }
 }
