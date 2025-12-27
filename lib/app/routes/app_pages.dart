@@ -6,10 +6,14 @@ import '../modules/auth/forgot_otp_verify/bindings/auth_forgot_otp_verify_bindin
 import '../modules/auth/forgot_otp_verify/views/auth_forgot_otp_verify_view.dart';
 import '../modules/auth/forgot_password/bindings/auth_forgot_password_binding.dart';
 import '../modules/auth/forgot_password/views/auth_forgot_password_view.dart';
+import '../modules/auth/forgot_password_email/bindings/auth_forgot_password_email_binding.dart';
+import '../modules/auth/forgot_password_email/views/auth_forgot_password_email_view.dart';
 import '../modules/auth/gmail_selected_screen/bindings/auth_gmail_selected_screen_binding.dart';
 import '../modules/auth/gmail_selected_screen/views/auth_gmail_selected_screen_view.dart';
 import '../modules/auth/login_screen/bindings/auth_login_screen_binding.dart';
 import '../modules/auth/login_screen/views/auth_login_screen_view.dart';
+import '../modules/auth/sign_otp/bindings/auth_sign_otp_binding.dart';
+import '../modules/auth/sign_otp/views/auth_sign_otp_view.dart';
 import '../modules/auth/signup_screen/bindings/auth_signup_screen_binding.dart';
 import '../modules/auth/signup_screen/views/auth_signup_screen_view.dart';
 import '../modules/home/bindings/home_binding.dart';
@@ -39,7 +43,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.ONBOARDING_SCREEN,
-      page: () =>  OnboardingScreenView(),
+      page: () => OnboardingScreenView(),
       binding: OnboardingScreenBinding(),
     ),
     GetPage(
@@ -71,6 +75,16 @@ class AppPages {
       name: _Paths.AUTH_FORGOT_OTP_VERIFY,
       page: () => const AuthForgotOtpVerifyView(),
       binding: AuthForgotOtpVerifyBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_SIGN_OTP,
+      page: () => const AuthSignOtpView(),
+      binding: AuthSignOtpBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_FORGOT_PASSWORD_EMAIL,
+      page: () => const AuthForgotPasswordEmailView(),
+      binding: AuthForgotPasswordEmailBinding(),
     ),
   ];
 }

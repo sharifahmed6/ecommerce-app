@@ -39,7 +39,7 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
             alignment: Alignment.bottomCenter,
             child: Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 16.w,vertical: 40.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
@@ -51,62 +51,92 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
                 child: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextTitle(text: 'Get Back To Account'),
+                      Center(child: TextTitle(text: 'Get Back To Account')),
                       SizedBox(height: screenHeight * 0.02),
+                      TextTitleSmall(text: 'Email'),
+                      SizedBox(height: screenHeight * 0.01),
                       CustomFormFeild(
                         text: 'Email Address',
                         icon: Icons.email_outlined,
                       ),
+                      SizedBox(height: screenHeight * 0.01),
+                      TextTitleSmall(text: 'Password'),
                       SizedBox(height: screenHeight * 0.01),
                       CustomFormFeild(
                         text: 'Passwprd',
                         imagePath: 'assets/images/password_Icon.png',
                       ),
                       SizedBox(height: screenHeight * 0.016),
-                      GestureDetector(
-                        onTap: () {
-                          print('click');
-                        },
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: TextTitleSmall(
-                            text: 'Forgot Password?',
-                            fontWeight: FontWeight.w500,
-                            fontSize: 17,
-                            color: Color(
-                              0xff000000,
-                            ).withAlpha((2.56 * 66).toInt()),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Obx(
+                            () => Row(
+                              children: [
+                                Checkbox(
+                                  value: controller.isChecked.value,
+                                  onChanged: (value) {
+                                    controller.isChecked.value = value!;
+                                  },
+                                  focusColor: Color(0xff0052FF),
+                                  activeColor: Colors.white,
+                                  checkColor: Colors.black,
+                                  fillColor: WidgetStateProperty.all(
+                                    Colors.white,
+                                  ),
+                                  side: BorderSide(color: Color(0xff0052FF)),
+                                ),
+                                TextTitleSmall(
+                                  text: 'Remember Me',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xff0052FF),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(Routes.AUTH_FORGOT_PASSWORD_EMAIL);
+                            },
+                            child: TextTitleSmall(
+                              text: 'Forgot Password?',
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: Color(0xffFF4D4F),
+                            ),
+                          ),
+                        ],
                       ),
                       SizedBox(height: screenHeight * 0.02),
                       CustomButton(text: 'Login', onTap: () {}),
                       SizedBox(height: screenHeight * 0.02),
-                      RichText(
-                        text: TextSpan(
-                          text: 'Are you a new member? ',
-                          style: GoogleFonts.poppins(
-                            fontSize: 16.sp,
-                            color: Color(
-                              0xff000000,
-                            ).withAlpha((2.56 * 66).toInt()),
-                            fontWeight: FontWeight.w500,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: 'Sign Up',
-                              style: GoogleFonts.poppins(
-                                fontSize: 18.sp,
-                                color: Color(0xff0052FF),
-                                fontWeight: FontWeight.w600,
-                              ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                 Get.toNamed(Routes.AUTH_SIGNUP_SCREEN);
-                                },
+                      Center(
+                        child: RichText(
+                          text: TextSpan(
+                            text: 'Are you a new member? ',
+                            style: GoogleFonts.poppins(
+                              fontSize: 16.sp,
+                              color: Color(0xff080A12),
+                              fontWeight: FontWeight.w400,
                             ),
-                          ],
+                            children: [
+                              TextSpan(
+                                text: 'Sign Up',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16.sp,
+                                  color: Color(0xff0052FF),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Get.toNamed(Routes.AUTH_SIGNUP_SCREEN);
+                                  },
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       SizedBox(height: screenHeight * 0.03),
@@ -114,50 +144,30 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
                         children: [
                           Expanded(
                             child: Divider(
-                              color: Color(
-                                0xff000000,
-                              ).withAlpha((2.56 * 15).toInt()),
+                              color: Color(0xffD1D6DB),
                               thickness: 1,
                             ),
                           ),
                           SizedBox(width: screenHeight * 0.01),
                           TextTitleSmall(
                             text: 'Or Continue with',
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
                             color: Color(
-                              0xff000000,
+                              0xff1E1E1E,
                             ).withAlpha((2.56 * 66).toInt()),
                           ),
                           SizedBox(width: screenHeight * 0.01),
                           Expanded(
                             child: Divider(
-                              color: Color(
-                                0xff000000,
-                              ).withAlpha((2.56 * 15).toInt()),
+                              color: Color(0xffD1D6DB),
                               thickness: 1,
                             ),
                           ),
                         ],
                       ),
                       SizedBox(height: screenHeight * 0.03),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 5.w,
-                        children: [
-                          Image.asset(
-                            ImageUrl.googleLogo,
-                            width: 40.w,
-                            height: 40.h,
-                          ),
-                          Icon(Icons.apple, size: 50.sp),
-                          Image.asset(
-                            ImageUrl.facebookLogo,
-                            width: 40.w,
-                            height: 40.h,
-                          ),
-                        ],
-                      ),
+                      _socialMediaIcon(),
                     ],
                   ),
                 ),
@@ -166,6 +176,42 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _socialMediaIcon() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 5.w,
+      children: [
+        Container(
+          padding: EdgeInsets.all(12.sp),
+          decoration: BoxDecoration(
+            color: Color(0xffFFFFFF),
+            border: Border.all(color: Color(0xffD1D6DB)),
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          child: Image.asset(ImageUrl.googleLogo, width: 25.w),
+        ),
+        Container(
+          padding: EdgeInsets.all(12.sp),
+          decoration: BoxDecoration(
+            color: Color(0xffFFFFFF),
+            border: Border.all(color: Color(0xffD1D6DB)),
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          child: Image.asset(ImageUrl.facebookLogo, width: 25.w),
+        ),
+        Container(
+          padding: EdgeInsets.all(12.sp),
+          decoration: BoxDecoration(
+            color: Color(0xffFFFFFF),
+            border: Border.all(color: Color(0xffD1D6DB)),
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          child: Icon(Icons.apple, size: 25.sp),
+        ),
+      ],
     );
   }
 }

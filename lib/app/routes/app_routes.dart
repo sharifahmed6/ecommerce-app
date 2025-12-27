@@ -7,11 +7,13 @@ abstract class Routes {
   static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
   static const ONBOARDING_SCREEN = _Paths.ONBOARDING_SCREEN;
   static const AUTH_LOGIN_SCREEN = _Paths.AUTH_LOGIN_SCREEN;
-  static const AUTH_SIGNUP_SCREEN =_Paths.AUTH_SIGNUP_SCREEN;
-  static const AUTH_GMAIL_SELECTED_SCREEN =_Paths.AUTH_GMAIL_SELECTED_SCREEN;
-  static const AUTH_CHOOSE_STORE_NAME =  _Paths.AUTH_CHOOSE_STORE_NAME;
-  static const AUTH_FORGOT_PASSWORD =  _Paths.AUTH_FORGOT_PASSWORD;
-  static const AUTH_FORGOT_OTP_VERIFY =_Paths.AUTH_FORGOT_OTP_VERIFY;
+  static const AUTH_SIGNUP_SCREEN = _Paths.AUTH_SIGNUP_SCREEN;
+  static const AUTH_GMAIL_SELECTED_SCREEN = _Paths.AUTH_GMAIL_SELECTED_SCREEN;
+  static const AUTH_CHOOSE_STORE_NAME = _Paths.AUTH_CHOOSE_STORE_NAME;
+  static const AUTH_FORGOT_PASSWORD = _Paths.AUTH_FORGOT_PASSWORD;
+  static const AUTH_FORGOT_OTP_VERIFY = _Paths.AUTH_FORGOT_OTP_VERIFY;
+  static const AUTH_SIGN_OTP = _Paths.AUTH_SIGN_OTP;
+  static const AUTH_FORGOT_PASSWORD_EMAIL = _Paths.AUTH_FORGOT_PASSWORD_EMAIL;
 }
 
 abstract class _Paths {
@@ -25,4 +27,6 @@ abstract class _Paths {
   static const AUTH_CHOOSE_STORE_NAME = '/choose-store-name';
   static const AUTH_FORGOT_PASSWORD = '/forgot-password';
   static const AUTH_FORGOT_OTP_VERIFY = '/forgot-otp-verify';
+  static const AUTH_SIGN_OTP = '/sign-otp';
+  static const AUTH_FORGOT_PASSWORD_EMAIL = '/forgot-password-email';
 }

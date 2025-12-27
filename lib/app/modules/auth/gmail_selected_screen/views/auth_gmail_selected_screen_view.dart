@@ -123,7 +123,6 @@ class AuthGmailSelectedScreenView
 
   Widget _selectedLanguageDropdownButon() {
     return Row(
-              spacing: 30.w,
               children: [
                 Expanded(
                   flex: 2,

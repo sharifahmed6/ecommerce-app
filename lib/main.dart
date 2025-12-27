@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mhd221_app/app/routes/app_pages.dart';
 
 void main() {
@@ -34,22 +35,27 @@ class MyApp extends StatelessWidget {
             ),
             inputDecorationTheme: InputDecorationThemeData(
               contentPadding: EdgeInsets.all(16.w),
+              hintStyle: GoogleFonts.inter(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+                color: Color(0xff636F85),
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11.r),
                 borderSide: BorderSide(
-                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                  color: Color(0xffD1D6DB),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11.r),
                 borderSide: BorderSide(
-                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                  color: Color(0xffD1D6DB),
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(11.r),
                 borderSide: BorderSide(
-                  color: Color(0xff000000).withAlpha((2.56 * 20).toInt()),
+                  color: Color(0xffD1D6DB),
                 ),
               ),
               errorBorder: OutlineInputBorder(
@@ -57,7 +63,7 @@ class MyApp extends StatelessWidget {
                 borderSide: BorderSide(color: Colors.red),
               ),
               filled: true,
-              fillColor: Colors.transparent,
+              fillColor: Colors.white,
             ),
           ),
           initialRoute: AppPages.INITIAL,

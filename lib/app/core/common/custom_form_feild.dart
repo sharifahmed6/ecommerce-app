@@ -3,27 +3,37 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mhd221_app/app/core/common/text_title_small.dart';
 
 class CustomFormFeild extends StatelessWidget {
-  const CustomFormFeild({
+   CustomFormFeild({
     super.key,
     required this.text,
     this.icon,
     this.imagePath,
+     this.obsecureIcon,
+     this.controller,
+     this.obscureText = false,
+     this.onChange,
   });
 
   final String text;
   final IconData? icon;
   final String? imagePath;
+   final bool obscureText;
+   IconData? obsecureIcon;
+   TextEditingController? controller;
+   final VoidCallback? onChange;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
       decoration: InputDecoration(
-        prefixIcon: _prefixWidget(),
-        hint: TextTitleSmall(
-          text: text,
-          fontSize: 15.sp,
-          color: const Color(0xff000000).withAlpha((2.56 * 40).toInt()),
+        suffixIcon: GestureDetector(
+          onTap: onChange,
+            child: Icon(obsecureIcon)
         ),
+        prefixIcon: _prefixWidget(),
+        hint: Text(text),
       ),
     );
   }
@@ -37,7 +47,7 @@ class CustomFormFeild extends StatelessWidget {
       width: 32.w,
       height: 32.w,
       decoration: BoxDecoration(
-        color: const Color(0xff0052FF).withAlpha((2.56 * 12).toInt()),
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(50.r),
       ),
       child: Center(
@@ -45,12 +55,12 @@ class CustomFormFeild extends StatelessWidget {
             ? Icon(
           icon,
           size: 19.sp,
-          color: const Color(0xff0052FF),
+          color: const Color(0xff636F85),
         )
             : Image.asset(
           imagePath!,
-          width: 18.w,
-          height: 18.w,
+          width: 19.w,
+          height: 19.w,
         ),
       ),
     );

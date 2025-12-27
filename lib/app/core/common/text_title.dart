@@ -11,9 +11,9 @@ final Color? color;
     return Text(
         text,
       style: GoogleFonts.poppins(
-            fontSize: 21.sp,
-            fontWeight: FontWeight.w600,
-            color: color ?? Color(0xff263238),
+            fontSize: 24.sp,
+            fontWeight: FontWeight.w700,
+            color: color ?? Color(0xff1E1E1E),
           ),
     );
   }
