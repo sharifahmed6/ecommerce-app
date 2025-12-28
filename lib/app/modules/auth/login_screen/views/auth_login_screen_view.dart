@@ -1,6 +1,9 @@
+import 'dart:ui';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
@@ -65,7 +68,7 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
                       TextTitleSmall(text: 'Password'),
                       SizedBox(height: screenHeight * 0.01),
                       CustomFormFeild(
-                        text: 'Passwprd',
+                        text: 'Password',
                         imagePath: 'assets/images/password_Icon.png',
                       ),
                       SizedBox(height: screenHeight * 0.016),
@@ -111,7 +114,9 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
                         ],
                       ),
                       SizedBox(height: screenHeight * 0.02),
-                      CustomButton(text: 'Login', onTap: () {}),
+                      CustomButton(text: 'Login', onTap: () {
+                        showSuccessDialog(context);
+                      }),
                       SizedBox(height: screenHeight * 0.02),
                       Center(
                         child: RichText(
@@ -212,6 +217,72 @@ class AuthLoginScreenView extends GetView<AuthLoginScreenController> {
           child: Icon(Icons.apple, size: 25.sp),
         ),
       ],
+    );
+  }
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withOpacity(0.2),
+      builder: (context) {
+        Future.delayed(const Duration(seconds: 3), () {
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          }
+          Get.offAllNamed(Routes.BOTTOM_NAVBAR);
+        });
+        return Stack(
+          children: [
+            // 🔥 Background Blur
+            BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+              child: Container(
+                color: Colors.black.withOpacity(0), // must be transparent
+              ),
+            ),
+
+            // Dialog UI
+            Center(
+              child: AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                content: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/images/success_alert_image.png',
+                        height: 100.h,
+                        width: 100.w,
+                      ),
+                      SizedBox(height: 16.h),
+                      TextTitleSmall(
+                        text: 'Congratulations!',
+                        fontSize: 20,
+                        color: Color(0xff1E1E1E),
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: 8.h),
+                      TextTitleSmall(
+                        text: 'You have successfully Sign In .',
+                        color: Color(0xff6C635B),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 16.h),
+                      SpinKitCircle(
+                        color: Color(0xff0052FF),
+                        size: 50.0,
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

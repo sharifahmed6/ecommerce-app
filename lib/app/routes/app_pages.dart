@@ -16,6 +16,8 @@ import '../modules/auth/sign_otp/bindings/auth_sign_otp_binding.dart';
 import '../modules/auth/sign_otp/views/auth_sign_otp_view.dart';
 import '../modules/auth/signup_screen/bindings/auth_signup_screen_binding.dart';
 import '../modules/auth/signup_screen/views/auth_signup_screen_view.dart';
+import '../modules/bottom_navbar/bindings/bottom_navbar_binding.dart';
+import '../modules/bottom_navbar/views/bottom_navbar_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/onboarding_screen/bindings/onboarding_screen_binding.dart';
@@ -85,6 +87,11 @@ class AppPages {
       name: _Paths.AUTH_FORGOT_PASSWORD_EMAIL,
       page: () => const AuthForgotPasswordEmailView(),
       binding: AuthForgotPasswordEmailBinding(),
+    ),
+    GetPage(
+      name: _Paths.BOTTOM_NAVBAR,
+      page: () =>  BottomNavbarView(),
+      binding: BottomNavbarBinding(),
     ),
   ];
 }

@@ -14,6 +14,7 @@ abstract class Routes {
   static const AUTH_FORGOT_OTP_VERIFY = _Paths.AUTH_FORGOT_OTP_VERIFY;
   static const AUTH_SIGN_OTP = _Paths.AUTH_SIGN_OTP;
   static const AUTH_FORGOT_PASSWORD_EMAIL = _Paths.AUTH_FORGOT_PASSWORD_EMAIL;
+  static const BOTTOM_NAVBAR = _Paths.BOTTOM_NAVBAR;
 }
 
 abstract class _Paths {
@@ -29,4 +30,5 @@ abstract class _Paths {
   static const AUTH_FORGOT_OTP_VERIFY = '/forgot-otp-verify';
   static const AUTH_SIGN_OTP = '/sign-otp';
   static const AUTH_FORGOT_PASSWORD_EMAIL = '/forgot-password-email';
+  static const BOTTOM_NAVBAR = '/bottom-navbar';
 }
