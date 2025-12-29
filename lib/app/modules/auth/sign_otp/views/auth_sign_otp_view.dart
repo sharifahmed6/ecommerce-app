@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mhd221_app/app/core/common/custom_button.dart';
 import 'package:mhd221_app/app/core/common/text_title.dart';
 import 'package:mhd221_app/app/core/common/text_title_small.dart';
+import 'package:mhd221_app/app/routes/app_pages.dart';
 import 'package:pinput/pinput.dart';
 import '../controllers/auth_sign_otp_controller.dart';
 
@@ -114,7 +115,9 @@ class AuthSignOtpView extends GetView<AuthSignOtpController> {
                 );
               }),
               SizedBox(height: screenHeight * 0.1),
-              CustomButton(text: 'Verify OTP')
+              CustomButton(text: 'Verify OTP',onTap: (){
+                Get.offAllNamed(Routes.AUTH_CHOOSE_STORE_NAME);
+              },)
             ],
           ),
         ),

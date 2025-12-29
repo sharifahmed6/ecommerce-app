@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:mhd221_app/app/core/common/app_colors.dart';
 
+import '../../all_popular_product/views/all_popular_product_view.dart';
 import '../../home/views/home_view.dart';
 import '../controllers/bottom_navbar_controller.dart';
 
@@ -12,7 +13,7 @@ class BottomNavbarView extends GetView<BottomNavbarController> {
    BottomNavbarView({super.key});
   final List<Widget> screens = const [
     HomeView(),
-    Center(child: Text("Docs")),
+    AllPopularProductView(),
     Center(child: Text("Box")),
     Center(child: Text("Wallet")),
     Center(child: Text("Profile")),
@@ -21,7 +22,7 @@ class BottomNavbarView extends GetView<BottomNavbarController> {
   final List<String> icons = [
     "assets/images/home.svg",
     "assets/images/order.svg",
-    "assets/images/product.svg",
+    "assets/images/order_icon.svg",
     "assets/images/payment.svg",
     "assets/images/profile.svg",
   ];
@@ -29,9 +30,77 @@ class BottomNavbarView extends GetView<BottomNavbarController> {
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
+      extendBody: true,
+      backgroundColor: Colors.transparent,
       body: Obx(()=> screens[controller.selectedIndex.value]),
+      /*  bottomNavigationBar: Padding(
+          padding: EdgeInsets.all(14.w),
+          child: Container(
+            height: screenHeight * 0.1,
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(35.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha(70),
+                  blurRadius: 50,
+                  offset: const Offset(10, 10),
+                ),
+              ],
+            ),
+            child: Obx(
+                  () => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: List.generate(icons.length, (index) {
+                  final isActive =
+                      controller.selectedIndex.value == index;
+
+                  return GestureDetector(
+                    onTap: () => controller.changeIndex(index),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      width: 48.w,
+                      height: 40.h,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(100.r),
+                        color: isActive
+                            ? Color(0xff3375FF)
+                            : Colors.transparent,
+                        boxShadow: [
+                          BoxShadow(
+                            color: isActive
+                                ? Colors.white
+                                : Colors.transparent,
+                            blurRadius: 0,
+                            offset: const Offset(1, -1),
+                          ),
+                          BoxShadow(
+                            color: isActive
+                                ? Colors.white
+                                : Colors.transparent,
+                            blurRadius: 0,
+                            offset: const Offset(-1, 1),
+                          ),
+                        ],
+                      ),
+                      child: SvgPicture.asset(
+                        icons[index],
+                        height: 100.h,
+                        fit: BoxFit.contain,
+                        colorFilter: ColorFilter.mode(
+                           Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
+        ),*/
         bottomNavigationBar: Padding(
-          padding: EdgeInsets.all(16.w),
+          padding: EdgeInsets.all(14.w),
           child: Container(
             height: screenHeight * 0.1,
             decoration: BoxDecoration(

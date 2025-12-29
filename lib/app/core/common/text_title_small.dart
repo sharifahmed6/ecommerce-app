@@ -23,7 +23,7 @@ class TextTitleSmall extends StatelessWidget {
     return Text(
       text,
       textAlign: textAlign,
-      style: GoogleFonts.poppins(
+      style: GoogleFonts.inter(
         fontSize: (fontSize ?? 14).sp, // default + ScreenUtil
         fontWeight: fontWeight ?? FontWeight.w400,
         color: color ?? Color(0xff1E1E1E),

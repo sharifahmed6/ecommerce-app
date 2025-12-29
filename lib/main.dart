@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
               ),
             ),
             inputDecorationTheme: InputDecorationThemeData(
-              contentPadding: EdgeInsets.all(16.w),
+              contentPadding: EdgeInsets.all(13.w),
               hintStyle: GoogleFonts.inter(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,

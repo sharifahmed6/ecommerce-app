@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/all_popular_product/bindings/all_popular_product_binding.dart';
+import '../modules/all_popular_product/views/all_popular_product_view.dart';
 import '../modules/auth/choose_store_name/bindings/auth_choose_store_name_binding.dart';
 import '../modules/auth/choose_store_name/views/auth_choose_store_name_view.dart';
 import '../modules/auth/forgot_otp_verify/bindings/auth_forgot_otp_verify_binding.dart';
@@ -90,8 +92,13 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.BOTTOM_NAVBAR,
-      page: () =>  BottomNavbarView(),
+      page: () => BottomNavbarView(),
       binding: BottomNavbarBinding(),
+    ),
+    GetPage(
+      name: _Paths.ALL_POPULAR_PRODUCT,
+      page: () => const AllPopularProductView(),
+      binding: AllPopularProductBinding(),
     ),
   ];
 }
