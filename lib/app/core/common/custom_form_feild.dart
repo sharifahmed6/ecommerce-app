@@ -12,6 +12,7 @@ class CustomFormFeild extends StatelessWidget {
      this.controller,
      this.obscureText = false,
      this.onChange,
+     this.imageColors,
   });
 
   final String text;
@@ -21,6 +22,7 @@ class CustomFormFeild extends StatelessWidget {
    IconData? obsecureIcon;
    TextEditingController? controller;
    final VoidCallback? onChange;
+   Color? imageColors;
 
   @override
   Widget build(BuildContext context) {
@@ -44,17 +46,17 @@ class CustomFormFeild extends StatelessWidget {
 
     return Container(
       margin: EdgeInsets.all(3.w),
-      width: 32.w,
-      height: 32.w,
+      width: 10.w,
+      height: 10.h,
       decoration: BoxDecoration(
-        color: Colors.transparent,
+        color: imageColors ?? Colors.transparent,
         borderRadius: BorderRadius.circular(50.r),
       ),
       child: Center(
         child: icon != null
             ? Icon(
           icon,
-          size: 19.sp,
+          size: 20.sp,
           color: const Color(0xff636F85),
         )
             : Image.asset(

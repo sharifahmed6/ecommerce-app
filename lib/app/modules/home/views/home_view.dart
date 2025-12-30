@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:mhd221_app/app/core/common/custom_button.dart';
 import 'package:mhd221_app/app/core/common/text_title_small.dart';
+import 'package:mhd221_app/app/routes/app_pages.dart';
 import '../controllers/home_controller.dart';
 import '../widget/product_card.dart';
 
@@ -86,7 +87,7 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(top: screenHeight * 0.75,),
+              padding: EdgeInsets.only(top: screenHeight * 0.75),
               child: SizedBox(
                 height: 280,
                 child: PageView.builder(
@@ -166,9 +167,18 @@ class HomeView extends GetView<HomeController> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                TextTitleSmall(text:  product['name'],fontWeight: FontWeight.w500,fontSize: 18,),
+                                TextTitleSmall(
+                                  text: product['name'],
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 18,
+                                ),
                                 const SizedBox(height: 6),
-                                TextTitleSmall(text: "\$${product['price']}",fontSize: 14,fontWeight: FontWeight.w500,color: Color(0xff0052FF),),
+                                TextTitleSmall(
+                                  text: "\$${product['price']}",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xff0052FF),
+                                ),
                               ],
                             ),
                           ),
@@ -176,23 +186,27 @@ class HomeView extends GetView<HomeController> {
                       ),
                     );
                   },
-                )
-                ,
+                ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(top: screenHeight * 1.1,left: 16.w,right: 16.w,bottom: screenHeight * 0.15),
+              padding: EdgeInsets.only(
+                top: screenHeight * 1.1,
+                left: 16.w,
+                right: 16.w,
+                bottom: screenHeight * 0.15,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TextTitleSmall(text: 'Quick Actions',fontSize: 18,fontWeight: FontWeight.w600,),
-                  SizedBox(
-                    height: 10.h,
+                  TextTitleSmall(
+                    text: 'Quick Actions',
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
                   ),
-                  CustomButton(text: 'Add',icon: Icons.add,),
-                  SizedBox(
-                    height: 10.h,
-                  ),
+                  SizedBox(height: 10.h),
+                  CustomButton(text: 'Add', icon: Icons.add),
+                  SizedBox(height: 10.h),
                   CustomButton(
                     text: 'View All',
                     icon: Icons.arrow_forward_ios_rounded,
@@ -201,10 +215,9 @@ class HomeView extends GetView<HomeController> {
                     borderColor: Color(0xffD1D6DB),
                     textColor: Color(0xff1E1E1E),
                   ),
-
-              ],
-              )
-            )
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -251,7 +264,12 @@ class HomeView extends GetView<HomeController> {
               ),
               Row(
                 children: [
-                  _circleIcon(Icons.notifications_none_outlined),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(Routes.NOTIFICATION_SCREEN);
+                    },
+                    child: _circleIcon(Icons.notifications_none_outlined),
+                  ),
                   SizedBox(width: 10.w),
                   _circleIcon(Icons.settings),
                 ],

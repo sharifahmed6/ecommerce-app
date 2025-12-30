@@ -20,10 +20,10 @@ class BottomNavbarView extends GetView<BottomNavbarController> {
   ];
 
   final List<String> icons = [
-    "assets/images/home.svg",
+    "assets/images/home_icon.svg",
     "assets/images/order.svg",
     "assets/images/order_icon.svg",
-    "assets/images/payment.svg",
+    "assets/images/payment_icon.svg",
     "assets/images/profile.svg",
   ];
   @override

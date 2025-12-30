@@ -16,6 +16,10 @@ abstract class Routes {
   static const AUTH_FORGOT_PASSWORD_EMAIL = _Paths.AUTH_FORGOT_PASSWORD_EMAIL;
   static const BOTTOM_NAVBAR = _Paths.BOTTOM_NAVBAR;
   static const ALL_POPULAR_PRODUCT = _Paths.ALL_POPULAR_PRODUCT;
+  static const NOTIFICATION_SCREEN = _Paths.NOTIFICATION_SCREEN;
+  static const DISCOUNT_LIST_SCREEN = _Paths.DISCOUNT_LIST_SCREEN;
+  static const CREATE_DISCOUNT_SCREEN = _Paths.CREATE_DISCOUNT_SCREEN;
+  static const ORDER_SCREEN = _Paths.ORDER_SCREEN;
 }
 
 abstract class _Paths {
@@ -33,4 +37,8 @@ abstract class _Paths {
   static const AUTH_FORGOT_PASSWORD_EMAIL = '/forgot-password-email';
   static const BOTTOM_NAVBAR = '/bottom-navbar';
   static const ALL_POPULAR_PRODUCT = '/all-popular-product';
+  static const NOTIFICATION_SCREEN = '/notification-screen';
+  static const DISCOUNT_LIST_SCREEN = '/discount-list-screen';
+  static const CREATE_DISCOUNT_SCREEN = '/create-discount-screen';
+  static const ORDER_SCREEN = '/order-screen';
 }

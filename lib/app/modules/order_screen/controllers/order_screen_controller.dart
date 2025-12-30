@@ -1,0 +1,185 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../widget/order_details_bottom_sheet.dart';
+
+class OrderScreenController extends GetxController {
+  final selectedIndex = 0.obs;
+  void changeIndex(int index) {
+    selectedIndex.value = index;
+  }
+
+  final List<Map<String, dynamic>> orders = [
+    {
+      "id": "ORD-2024-001",
+      "status": "Pending",
+      "price": 299.99,
+      "items": 3,
+      "orderDate": "Dec 30, 2024, 10:30 AM",
+      "customer": {
+        "name": "Md Shakil",
+        "email": "mdshakiluiux@gmail.com",
+        "phone": "+8801867669590",
+        "address": "123 Main St, Cairo, Egypt",
+      },
+    },
+    {
+      "id": "ORD-2024-002",
+      "status": "Processing",
+      "price": 210.00,
+      "items": 5,
+      "orderDate": "Dec 29, 2024, 06:30 PM",
+      "customer": {
+        "name": "Rahim Uddin",
+        "email": "rahim@gmail.com",
+        "phone": "+8801711111111",
+        "address": "Dhaka, Bangladesh",
+      },
+    },
+    {
+      "id": "ORD-2024-003",
+      "status": "Shipped",
+      "price": 89.99,
+      "items": 2,
+      "orderDate": "Dec 28, 2024, 01:15 PM",
+      "customer": {
+        "name": "Karim Ali",
+        "email": "karim@gmail.com",
+        "phone": "+8801999999999",
+        "address": "Alexandria, Egypt",
+      },
+    },
+    {
+      "id": "ORD-2024-004",
+      "status": "Delivered",
+      "price": 450.00,
+      "items": 6,
+      "orderDate": "Dec 27, 2024, 04:45 PM",
+      "customer": {
+        "name": "Sarah Khan",
+        "email": "sarah@gmail.com",
+        "phone": "+201234567890",
+        "address": "Giza, Egypt",
+      },
+    },
+    {
+      "id": "ORD-2024-005",
+      "status": "Cancelled",
+      "price": 120.00,
+      "items": 1,
+      "orderDate": "Dec 26, 2024, 09:10 AM",
+      "customer": {
+        "name": "Tanvir Hasan",
+        "email": "tanvir@gmail.com",
+        "phone": "+8801555555555",
+        "address": "Chittagong, Bangladesh",
+      },
+    },
+    {
+      "id": "ORD-2024-006",
+      "status": "Pending",
+      "price": 75.50,
+      "items": 2,
+      "orderDate": "Dec 25, 2024, 11:00 AM",
+      "customer": {
+        "name": "Nusrat Jahan",
+        "email": "nusrat@gmail.com",
+        "phone": "+8801888888888",
+        "address": "Sylhet, Bangladesh",
+      },
+    },
+    {
+      "id": "ORD-2024-007",
+      "status": "Processing",
+      "price": 560.00,
+      "items": 8,
+      "orderDate": "Dec 24, 2024, 02:20 PM",
+      "customer": {
+        "name": "Omar Faruk",
+        "email": "omar@gmail.com",
+        "phone": "+971501234567",
+        "address": "Dubai, UAE",
+      },
+    },
+    {
+      "id": "ORD-2024-008",
+      "status": "Shipped",
+      "price": 199.99,
+      "items": 3,
+      "orderDate": "Dec 23, 2024, 07:40 PM",
+      "customer": {
+        "name": "Ayesha Rahman",
+        "email": "ayesha@gmail.com",
+        "phone": "+8801777777777",
+        "address": "Rajshahi, Bangladesh",
+      },
+    },
+    {
+      "id": "ORD-2024-009",
+      "status": "Delivered",
+      "price": 340.00,
+      "items": 4,
+      "orderDate": "Dec 22, 2024, 05:50 PM",
+      "customer": {
+        "name": "Hassan Ali",
+        "email": "hassan@gmail.com",
+        "phone": "+201098765432",
+        "address": "Nasr City, Cairo",
+      },
+    },
+    {
+      "id": "ORD-2024-010",
+      "status": "Cancelled",
+      "price": 95.00,
+      "items": 2,
+      "orderDate": "Dec 21, 2024, 08:15 AM",
+      "customer": {
+        "name": "Imran Hossain",
+        "email": "imran@gmail.com",
+        "phone": "+8801666666666",
+        "address": "Barisal, Bangladesh",
+      },
+    },
+  ];
+  Color statusColor(String status) {
+    switch (status) {
+      case 'Pending':
+        return Colors.orange;
+      case 'Processing':
+        return Colors.blue;
+      case 'Shipped':
+        return Colors.purple;
+      case 'Delivered':
+        return Colors.green;
+      case 'Cancelled':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  IconData statusIcon(String status) {
+    switch (status) {
+      case 'Pending':
+        return Icons.schedule;
+      case 'Processing':
+        return Icons.autorenew;
+      case 'Shipped':
+        return Icons.local_shipping;
+      case 'Delivered':
+        return Icons.check_circle;
+      case 'Cancelled':
+        return Icons.cancel;
+      default:
+        return Icons.info;
+    }
+  }
+  void openOrderDetails(Map<String, dynamic> order) {
+    Get.bottomSheet(
+      OrderDetailsBottomSheet(order: order),
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+    );
+  }
+
+}

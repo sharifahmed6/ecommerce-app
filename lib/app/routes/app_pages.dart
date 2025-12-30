@@ -20,10 +20,18 @@ import '../modules/auth/signup_screen/bindings/auth_signup_screen_binding.dart';
 import '../modules/auth/signup_screen/views/auth_signup_screen_view.dart';
 import '../modules/bottom_navbar/bindings/bottom_navbar_binding.dart';
 import '../modules/bottom_navbar/views/bottom_navbar_view.dart';
+import '../modules/create_discount_screen/bindings/create_discount_screen_binding.dart';
+import '../modules/create_discount_screen/views/create_discount_screen_view.dart';
+import '../modules/discount_list_screen/bindings/discount_list_screen_binding.dart';
+import '../modules/discount_list_screen/views/discount_list_screen_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/notification_screen/bindings/notification_screen_binding.dart';
+import '../modules/notification_screen/views/notification_screen_view.dart';
 import '../modules/onboarding_screen/bindings/onboarding_screen_binding.dart';
 import '../modules/onboarding_screen/views/onboarding_screen_view.dart';
+import '../modules/order_screen/bindings/order_screen_binding.dart';
+import '../modules/order_screen/views/order_screen_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 
@@ -32,7 +40,7 @@ part 'app_routes.dart';
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.SPLASH_SCREEN;
+  static const INITIAL = Routes.ORDER_SCREEN;
 
   static final routes = [
     GetPage(
@@ -99,6 +107,26 @@ class AppPages {
       name: _Paths.ALL_POPULAR_PRODUCT,
       page: () => const AllPopularProductView(),
       binding: AllPopularProductBinding(),
+    ),
+    GetPage(
+      name: _Paths.NOTIFICATION_SCREEN,
+      page: () => const NotificationScreenView(),
+      binding: NotificationScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.DISCOUNT_LIST_SCREEN,
+      page: () => const DiscountListScreenView(),
+      binding: DiscountListScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_DISCOUNT_SCREEN,
+      page: () => CreateDiscountScreenView(),
+      binding: CreateDiscountScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.ORDER_SCREEN,
+      page: () => const OrderScreenView(),
+      binding: OrderScreenBinding(),
     ),
   ];
 }
