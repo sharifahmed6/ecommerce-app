@@ -1,83 +1,178 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:mhd221_app/app/core/common/text_title_small.dart';
 import 'package:mhd221_app/app/modules/order_screen/controllers/order_screen_controller.dart';
 
 class AllProduct extends StatelessWidget {
-   AllProduct({super.key});
-final  controller = Get.find<OrderScreenController>();
+  AllProduct({super.key});
+  final controller = Get.find<OrderScreenController>();
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: controller.orders.length,
       itemBuilder: (context, index) {
         final order = controller.orders[index];
-
+        final customer = order['customer'];
         return GestureDetector(
-          onTap: (){
+          onTap: () {
             controller.openOrderDetails(order);
           },
-          child: Card(
-            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: Color(0xffFFFFFF),
+              borderRadius: BorderRadius.circular(8.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0xff000000).withAlpha((2.56 * 10).toInt()),
+                  blurRadius: 10,
+                  spreadRadius: 0,
+                  offset: Offset(0, 0),
+                ),
+              ],
             ),
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: EdgeInsets.all(12.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   /// Header
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        "Customer Details",
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      const TextTitleSmall(
+                        text: 'Customer Details',
+                        color: Color(0xff000000),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
                       ),
-                      Icon(Icons.keyboard_arrow_down),
+                      GestureDetector(
+                        onTap: () {
+                          controller.toggleExpand(index);
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(100.r),
+                            border: Border.all(color: Color(0xffD1D6DB)),
+                          ),
+                          child: Obx(()=> Icon(
+                            controller.expandedIndex.value == index
+                                ? Icons.keyboard_arrow_up
+                                : Icons.keyboard_arrow_down,
+                            color: Color(0xff000000),
+                            size: 18.sp,
+                          )),
+                        ),
+                      ),
                     ],
                   ),
+                  /// Email & Phone (same row)
+                  SizedBox(height: 8.h,),
+                Obx(
+                      () => controller.expandedIndex.value == index
+                      ? Column(
+                    children: [
+                      SizedBox(height: 8.h),
 
-                  const SizedBox(height: 8),
+                      /// Email & Phone
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                iconBox(Icons.email_outlined),
+                                SizedBox(width: 6.w),
+                                Expanded(
+                                  child: TextTitleSmall(
+                                    text: customer['email'],
+                                    color: Color(0xff636F85),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Row(
+                              children: [
+                                iconBox(Icons.phone),
+                                SizedBox(width: 6.w),
+                                Expanded(
+                                  child: TextTitleSmall(
+                                    text: customer['phone'],
+                                    color: Color(0xff636F85),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(height: 8.h),
+
+                      /// Address
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          iconBox(Icons.location_on_outlined),
+                          SizedBox(width: 6.w),
+                          Expanded(
+                            child: TextTitleSmall(
+                              text: customer['address'],
+                              color: Color(0xff636F85),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  )
+                      : const SizedBox(),
+                ),
+
+                  SizedBox(height: 16.h),
 
                   /// Order ID & Price
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "Trans ID. ${order['id']}",
-                        style: const TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w600),
+                      TextTitleSmall(
+                        text: "Trans ID. ${order['id']}",
+                        color: Color(0xff0052FF),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
-                      Text(
-                        "\$${order['price']}",
-                        style: const TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.bold),
+                      TextTitleSmall(
+                        text: "\$${order['price']}",
+                        color: Color(0xff0052FF),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
                       ),
                     ],
                   ),
-
-                  const SizedBox(height: 4),
-
-                  /// Date & Payment
+                  SizedBox(height: 4.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        order['date'].toString(),
-                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      TextTitleSmall(
+                        text: order['orderDate'].toString(),
+                        color: Color(0xff636F85),
                       ),
-                      const Text(
-                        "Paid via Paypal",
-                        style: TextStyle(color: Colors.grey, fontSize: 12),
+                      TextTitleSmall(
+                        text: 'Paid via Paypal',
+                        color: Color(0xff636F85),
                       ),
                     ],
                   ),
-
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8.h),
 
                   /// Items & Status
                   Row(
@@ -85,34 +180,32 @@ final  controller = Get.find<OrderScreenController>();
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.shopping_bag, size: 16),
-                          const SizedBox(width: 4),
-                          Text("${order['items']} items"),
+                          SvgPicture.asset('assets/images/shoping_icon.svg'),
+                          SizedBox(width: 4.w),
+                          TextTitleSmall(
+                            text: "${order['items']} items",
+                            color: Color(0xff636F85),
+                            fontSize: 12,
+                          ),
                         ],
                       ),
 
                       Container(
-                        padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 4.h,
+                        ),
                         decoration: BoxDecoration(
-                          color: controller.statusColor(order['status']).withOpacity(0.1),
+                          color: controller.statusColor(order['status']),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              controller.statusIcon(order['status']),
-                              size: 14,
-                              color: controller.statusColor(order['status']),
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              order['status'],
-                              style: TextStyle(
-                                color: controller.statusColor(order['status']),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            controller.statusIcon(order['status']),
+                            SizedBox(width: 4.w),
+                            TextTitleSmall(
+                              text: order['status'],
+                              color: controller.textColor(order['status']),
                             ),
                           ],
                         ),
@@ -126,6 +219,16 @@ final  controller = Get.find<OrderScreenController>();
         );
       },
     );
-    ;
   }
+  Widget iconBox(IconData icon) {
+    return Container(
+      padding: EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xff0052FF).withAlpha((2.56 * 20).toInt()),
+        borderRadius: BorderRadius.circular(4.r),
+      ),
+      child: Icon(icon, color: Color(0xff0052FF), size: 14.sp),
+    );
+  }
+
 }

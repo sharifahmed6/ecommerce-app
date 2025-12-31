@@ -3,9 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:mhd221_app/app/core/common/text_title_small.dart';
+import 'package:mhd221_app/app/modules/order_screen/widget/cancelled.dart';
+import 'package:mhd221_app/app/modules/order_screen/widget/delivered.dart';
+import 'package:mhd221_app/app/modules/order_screen/widget/processing.dart';
+import 'package:mhd221_app/app/modules/order_screen/widget/shiped.dart';
 
 import '../controllers/order_screen_controller.dart';
 import '../widget/all_product.dart';
+import '../widget/panding_screen.dart';
 
 class OrderScreenView extends GetView<OrderScreenController> {
   const OrderScreenView({super.key});
@@ -13,8 +18,18 @@ class OrderScreenView extends GetView<OrderScreenController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('OrderScreenView'),
-        centerTitle: true,
+        title: TextTitleSmall(text: 'Orders'),
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: Icon(
+              Icons.search,
+              color: Color(0xff64748B),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -68,10 +83,18 @@ class OrderScreenView extends GetView<OrderScreenController> {
             child: Obx(() {
               if (controller.selectedIndex.value == 0) {
                 return AllProduct();
-              } else {
-                return Center(
-                  child: Text('Hello'),
-                );
+              } else if(controller.selectedIndex.value == 1){
+                return PendingScreen();
+              }else if(controller.selectedIndex.value == 2){
+                return Processing();
+              }else if(controller.selectedIndex.value == 3){
+                return Shiped();
+              }else if(controller.selectedIndex.value == 4){
+                return Delivered();
+              }else if(controller.selectedIndex.value == 5){
+                return Cancelled();
+              }else{
+                return AllProduct();
               }
             }),
           ),

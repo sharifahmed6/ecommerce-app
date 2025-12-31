@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:mhd221_app/app/core/common/custom_button.dart';
+import 'package:mhd221_app/app/core/common/text_title_small.dart';
+import 'package:mhd221_app/app/modules/order_screen/controllers/order_screen_controller.dart';
 
 class OrderDetailsBottomSheet extends StatelessWidget {
   final Map<String, dynamic> order;
 
-  const OrderDetailsBottomSheet({super.key, required this.order});
-
+  OrderDetailsBottomSheet({super.key, required this.order});
+  final controller = Get.find<OrderScreenController>();
   @override
   Widget build(BuildContext context) {
     final customer = order['customer'];
 
     return Container(
-      height: Get.height * 0.88,
+      height: Get.height * 0.8,
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -21,48 +25,51 @@ class OrderDetailsBottomSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             /// Header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  "Order Details",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                TextTitleSmall(
+                  text: 'Order Details',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
                 ),
                 IconButton(
                   onPressed: () => Get.back(),
                   icon: const Icon(Icons.close),
-                )
+                ),
               ],
             ),
 
-            Text(
-              "#${order['id']}",
-              style: const TextStyle(color: Colors.grey),
-            ),
+            TextTitleSmall(text: '#${order['id']}'),
 
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
 
             /// Status
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text("Status  "),
+                TextTitleSmall(text: 'Status'),
                 Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 4.h,
+                  ),
                   decoration: BoxDecoration(
-                    color: _statusColor(order['status']).withOpacity(.1),
+                    color: controller.statusColor(order['status']),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    order['status'],
-                    style: TextStyle(
-                      color: _statusColor(order['status']),
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Row(
+                    children: [
+                      controller.statusIcon(order['status']),
+                      SizedBox(width: 4.w),
+                      TextTitleSmall(
+                        text: order['status'],
+                        color: controller.textColor(order['status']),
+                      ),
+                    ],
                   ),
-                )
+                ),
               ],
             ),
 
@@ -80,8 +87,7 @@ class OrderDetailsBottomSheet extends StatelessWidget {
                 ],
               ),
             ),
-
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
 
             /// Order Summary
             _card(
@@ -95,45 +101,23 @@ class OrderDetailsBottomSheet extends StatelessWidget {
                     "Total",
                     "\$${order['price']}",
                     isBold: true,
-                    color: Colors.blue,
+                    color: Color(0xff9810FA),
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 24),
+            SizedBox(height: 24.h),
 
             /// Action Buttons
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  // update status logic
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Text("Mark as Processing"),
-              ),
-            ),
+            CustomButton(text: 'Mark as Processing'),
 
             const SizedBox(height: 10),
 
-            SizedBox(
-              width: double.infinity,
-              child: TextButton(
-                onPressed: () {
-                  // cancel order logic
-                },
-                child: const Text(
-                  "Cancel Order",
-                  style: TextStyle(color: Colors.red),
-                ),
-              ),
+            CustomButton(
+              text: 'Cancel Order',
+              backgroundColor: Color(0xffFEF2F2),
+              textColor: Color(0xffE7000B),
             ),
           ],
         ),
@@ -148,28 +132,36 @@ class OrderDetailsBottomSheet extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: Colors.blue),
-          const SizedBox(width: 10),
-          Expanded(child: Text(text)),
+          CircleAvatar(
+            radius: 15.r,
+            backgroundColor: Color(0xff0052FF).withAlpha((2.56 * 20).toInt()),
+            child: Icon(icon, size: 18.sp, color: Color(0xff0052FF)),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: TextTitleSmall(text: text, color: Color(0xff636F85)),
+          ),
         ],
       ),
     );
   }
 
-  Widget _summaryRow(String title, String value,
-      {bool isBold = false, Color? color}) {
+  Widget _summaryRow(
+    String title,
+    String value, {
+    bool isBold = false,
+    Color? color,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title),
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-              color: color,
-            ),
+          TextTitleSmall(text: title, color: Color(0xff636F85)),
+          TextTitleSmall(
+            text: value,
+            fontWeight: FontWeight.w600,
+            color: isBold ? color : Color(0xff1E1E1E),
           ),
         ],
       ),
@@ -180,16 +172,14 @@ class OrderDetailsBottomSheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(14),
+        color: Color(0xffF3F4F6),
+        borderRadius: BorderRadius.circular(10.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style:
-              const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 10),
+          TextTitleSmall(text: title, color: Color(0xff636F85)),
+          SizedBox(height: 10.h),
           child,
         ],
       ),

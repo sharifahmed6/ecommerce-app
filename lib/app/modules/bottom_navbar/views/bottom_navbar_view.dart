@@ -4,6 +4,10 @@ import 'package:flutter_svg/svg.dart';
 
 import 'package:get/get.dart';
 import 'package:mhd221_app/app/core/common/app_colors.dart';
+import 'package:mhd221_app/app/modules/analytics_screen/views/analytics_screen_view.dart';
+import 'package:mhd221_app/app/modules/order_screen/views/order_screen_view.dart';
+import 'package:mhd221_app/app/modules/product_screen/views/product_screen_view.dart';
+import 'package:mhd221_app/app/modules/profile_screen/views/profile_screen_view.dart';
 
 import '../../all_popular_product/views/all_popular_product_view.dart';
 import '../../home/views/home_view.dart';
@@ -13,10 +17,10 @@ class BottomNavbarView extends GetView<BottomNavbarController> {
    BottomNavbarView({super.key});
   final List<Widget> screens = const [
     HomeView(),
-    AllPopularProductView(),
-    Center(child: Text("Box")),
-    Center(child: Text("Wallet")),
-    Center(child: Text("Profile")),
+    OrderScreenView(),
+    ProductScreenView(),
+    AnalyticsScreenView(),
+    ProfileScreenView()
   ];
 
   final List<String> icons = [

@@ -20,6 +20,13 @@ abstract class Routes {
   static const DISCOUNT_LIST_SCREEN = _Paths.DISCOUNT_LIST_SCREEN;
   static const CREATE_DISCOUNT_SCREEN = _Paths.CREATE_DISCOUNT_SCREEN;
   static const ORDER_SCREEN = _Paths.ORDER_SCREEN;
+  static const PRODUCT_SCREEN = _Paths.PRODUCT_SCREEN;
+  static const PRODUCT_EDIT = _Paths.PRODUCT_EDIT;
+  static const ANALYTICS_SCREEN = _Paths.ANALYTICS_SCREEN;
+  static const PROFILE_SCREEN = _Paths.PROFILE_SCREEN;
+  static const STORE_SETTING_SCREEN = _Paths.STORE_SETTING_SCREEN;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
+  static const APPEARANCE_BRANDING = _Paths.APPEARANCE_BRANDING;
 }
 
 abstract class _Paths {
@@ -41,4 +48,11 @@ abstract class _Paths {
   static const DISCOUNT_LIST_SCREEN = '/discount-list-screen';
   static const CREATE_DISCOUNT_SCREEN = '/create-discount-screen';
   static const ORDER_SCREEN = '/order-screen';
+  static const PRODUCT_SCREEN = '/product-screen';
+  static const PRODUCT_EDIT = '/product-edit';
+  static const ANALYTICS_SCREEN = '/analytics-screen';
+  static const PROFILE_SCREEN = '/profile-screen';
+  static const STORE_SETTING_SCREEN = '/store-setting-screen';
+  static const EDIT_PROFILE = '/edit-profile';
+  static const APPEARANCE_BRANDING = '/appearance-branding';
 }

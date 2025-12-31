@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../widget/order_details_bottom_sheet.dart';
 
 class OrderScreenController extends GetxController {
   final selectedIndex = 0.obs;
+  RxInt expandedIndex = (-1).obs;
   void changeIndex(int index) {
     selectedIndex.value = index;
   }
-
+  void toggleExpand(int index) {
+    if (expandedIndex.value == index) {
+      expandedIndex.value = -1;
+    } else {
+      expandedIndex.value = index;
+    }
+  }
   final List<Map<String, dynamic>> orders = [
     {
       "id": "ORD-2024-001",
@@ -18,7 +26,7 @@ class OrderScreenController extends GetxController {
       "orderDate": "Dec 30, 2024, 10:30 AM",
       "customer": {
         "name": "Md Shakil",
-        "email": "mdshakiluiux@gmail.com",
+        "email": "mdshakil@gmail.com",
         "phone": "+8801867669590",
         "address": "123 Main St, Cairo, Egypt",
       },
@@ -141,37 +149,57 @@ class OrderScreenController extends GetxController {
       },
     },
   ];
+  List get pendingOrders => orders.where((e) => e['status'] == 'Pending').toList();
+  List get processingOrders => orders.where((e) => e['status'] == 'Processing').toList();
+  List get shipOrders => orders.where((e) => e['status'] == 'Shipped').toList();
+  List get deliveredOrders => orders.where((e) => e['status'] == 'Delivered').toList();
+  List get cancelledOrders => orders.where((e) => e['status'] == 'Cancelled').toList();
   Color statusColor(String status) {
     switch (status) {
       case 'Pending':
-        return Colors.orange;
+        return Color(0xffFEF9C2);
       case 'Processing':
-        return Colors.blue;
+        return Color(0xffDBEAFE);
       case 'Shipped':
-        return Colors.purple;
+        return Color(0xffF3E8FF);
       case 'Delivered':
-        return Colors.green;
+        return Color(0xffDCFCE7);
       case 'Cancelled':
-        return Colors.red;
+        return Color(0xffFEF9C2);
       default:
-        return Colors.grey;
+        return Color(0xffFFE2E2);
     }
   }
-
-  IconData statusIcon(String status) {
+  Color textColor(String status) {
     switch (status) {
       case 'Pending':
-        return Icons.schedule;
+        return Color(0xff894B00);
       case 'Processing':
-        return Icons.autorenew;
+        return Color(0xff193CB8);
       case 'Shipped':
-        return Icons.local_shipping;
+        return Color(0xff6E11B0);
       case 'Delivered':
-        return Icons.check_circle;
+        return Color(0xff016630);
       case 'Cancelled':
-        return Icons.cancel;
+        return Color(0xff9F0712);
       default:
-        return Icons.info;
+        return Color(0xffFFE2E2);
+    }
+  }
+  Widget statusIcon(String status) {
+    switch (status) {
+      case 'Pending':
+        return SvgPicture.asset('assets/images/watch_icon.svg');
+      case 'Processing':
+        return SvgPicture.asset('assets/images/processing.svg');
+      case 'Shipped':
+        return SvgPicture.asset('assets/images/shiped.svg');
+      case 'Delivered':
+        return SvgPicture.asset('assets/images/deliveryed.svg');
+      case 'Cancelled':
+        return SvgPicture.asset('assets/images/cancelled.svg');
+      default:
+        return SvgPicture.asset('assets/images/conversion_rate.png');
     }
   }
   void openOrderDetails(Map<String, dynamic> order) {

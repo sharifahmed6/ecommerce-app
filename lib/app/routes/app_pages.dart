@@ -2,6 +2,10 @@ import 'package:get/get.dart';
 
 import '../modules/all_popular_product/bindings/all_popular_product_binding.dart';
 import '../modules/all_popular_product/views/all_popular_product_view.dart';
+import '../modules/analytics_screen/bindings/analytics_screen_binding.dart';
+import '../modules/analytics_screen/views/analytics_screen_view.dart';
+import '../modules/appearance_branding/bindings/appearance_branding_binding.dart';
+import '../modules/appearance_branding/views/appearance_branding_view.dart';
 import '../modules/auth/choose_store_name/bindings/auth_choose_store_name_binding.dart';
 import '../modules/auth/choose_store_name/views/auth_choose_store_name_view.dart';
 import '../modules/auth/forgot_otp_verify/bindings/auth_forgot_otp_verify_binding.dart';
@@ -24,6 +28,8 @@ import '../modules/create_discount_screen/bindings/create_discount_screen_bindin
 import '../modules/create_discount_screen/views/create_discount_screen_view.dart';
 import '../modules/discount_list_screen/bindings/discount_list_screen_binding.dart';
 import '../modules/discount_list_screen/views/discount_list_screen_view.dart';
+import '../modules/edit_profile/bindings/edit_profile_binding.dart';
+import '../modules/edit_profile/views/edit_profile_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/notification_screen/bindings/notification_screen_binding.dart';
@@ -32,15 +38,23 @@ import '../modules/onboarding_screen/bindings/onboarding_screen_binding.dart';
 import '../modules/onboarding_screen/views/onboarding_screen_view.dart';
 import '../modules/order_screen/bindings/order_screen_binding.dart';
 import '../modules/order_screen/views/order_screen_view.dart';
+import '../modules/product_edit/bindings/product_edit_binding.dart';
+import '../modules/product_edit/views/product_edit_view.dart';
+import '../modules/product_screen/bindings/product_screen_binding.dart';
+import '../modules/product_screen/views/product_screen_view.dart';
+import '../modules/profile_screen/bindings/profile_screen_binding.dart';
+import '../modules/profile_screen/views/profile_screen_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
+import '../modules/store_setting_screen/bindings/store_setting_screen_binding.dart';
+import '../modules/store_setting_screen/views/store_setting_screen_view.dart';
 
 part 'app_routes.dart';
 
 class AppPages {
   AppPages._();
 
-  static const INITIAL = Routes.ORDER_SCREEN;
+  static const INITIAL = Routes.SPLASH_SCREEN;
 
   static final routes = [
     GetPage(
@@ -127,6 +141,41 @@ class AppPages {
       name: _Paths.ORDER_SCREEN,
       page: () => const OrderScreenView(),
       binding: OrderScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_SCREEN,
+      page: () => const ProductScreenView(),
+      binding: ProductScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_EDIT,
+      page: () => const ProductEditView(),
+      binding: ProductEditBinding(),
+    ),
+    GetPage(
+      name: _Paths.ANALYTICS_SCREEN,
+      page: () => const AnalyticsScreenView(),
+      binding: AnalyticsScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROFILE_SCREEN,
+      page: () => const ProfileScreenView(),
+      binding: ProfileScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_SCREEN,
+      page: () => const StoreSettingScreenView(),
+      binding: StoreSettingScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.EDIT_PROFILE,
+      page: () => const EditProfileView(),
+      binding: EditProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.APPEARANCE_BRANDING,
+      page: () => const AppearanceBrandingView(),
+      binding: AppearanceBrandingBinding(),
     ),
   ];
 }

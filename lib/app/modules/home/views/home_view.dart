@@ -199,6 +199,148 @@ class HomeView extends GetView<HomeController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextTitleSmall(
+                        text: 'Analytics',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xff000000),
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.w,
+                          vertical: 8.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xffFFFFFF),
+                          borderRadius: BorderRadius.circular(100.r),
+                          border: Border.all(
+                            color: Color(
+                              0xff000000,
+                            ).withAlpha((2.56 * 5).toInt()),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            TextTitleSmall(
+                              text: 'View All',
+                              fontSize: 12,
+                              color: Color(0xff636F85),
+                            ),
+                            Icon(
+                              Icons.arrow_forward_ios,
+                              size: 12.sp,
+                              color: Color(0xff000000),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 180,
+                    child: Obx(() => BarChart(
+                      BarChartData(
+                        alignment: BarChartAlignment.spaceAround,
+                        maxY: 70,
+                        barTouchData: BarTouchData(enabled: false),
+                        titlesData: FlTitlesData(
+                          show: true,
+                          bottomTitles: AxisTitles(
+                            sideTitles: SideTitles(
+                              showTitles: true,
+                              getTitlesWidget: (value, meta) {
+                                const days = [
+                                  'S',
+                                  'M',
+                                  'T',
+                                  'W',
+                                  'T',
+                                  'F',
+                                  'S',
+                                ];
+                                if (value.toInt() >= 0 &&
+                                    value.toInt() < days.length) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(top: 8),
+                                    child: Text(
+                                      days[value.toInt()],
+                                      style: TextStyle(
+                                        color: Colors.grey[600],
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return Text('');
+                              },
+                            ),
+                          ),
+                          leftTitles: AxisTitles(
+                            sideTitles: SideTitles(
+                              showTitles: true,
+                              reservedSize: 28,
+                              getTitlesWidget: (value, meta) {
+                                if (value % 20 == 0) {
+                                  return Text(
+                                    '${value.toInt()}',
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                      fontSize: 11,
+                                    ),
+                                  );
+                                }
+                                return Text('');
+                              },
+                            ),
+                          ),
+                          topTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false)),
+                          rightTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false)),
+                        ),
+                        gridData: FlGridData(
+                          show: true,
+                          drawVerticalLine: false,
+                          horizontalInterval: 20,
+                          getDrawingHorizontalLine: (value) {
+                            return FlLine(
+                              color: Colors.grey[200],
+                              strokeWidth: 1,
+                            );
+                          },
+                        ),
+                        borderData: FlBorderData(show: false),
+                        barGroups: List.generate(
+                          controller.salesData.length,
+                              (index) => BarChartGroupData(
+                            x: index,
+                            barRods: [
+                              BarChartRodData(
+                                toY: controller.salesData[index],
+                                color: Colors.white,
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Color(0xff0052FF),
+                                    Color(0xff8EC5FF),
+                                  ],
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                ),
+                                width: 30.w,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )),
+                  ),
+                  SizedBox(height: 20.h),
                   TextTitleSmall(
                     text: 'Quick Actions',
                     fontSize: 18,

@@ -15,6 +15,8 @@ class CustomButton extends StatelessWidget {
     this.textColor,
     this.iconColor,
     this.borderColor,
+    this.fontSize,
+    this.radius,
   });
 
   final String text;
@@ -28,6 +30,8 @@ class CustomButton extends StatelessWidget {
   final Color? textColor;
   final Color? iconColor;
   final Color? borderColor;
+  final double? fontSize;
+  final double? radius;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,7 @@ class CustomButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.primary, // ✅ default
-          borderRadius: BorderRadius.circular(11.r),
+          borderRadius: BorderRadius.circular(radius ?? 11.r),
           border: Border.all(
             color: borderColor ?? Colors.transparent,
           )
@@ -67,7 +71,7 @@ class CustomButton extends StatelessWidget {
             Text(
               text,
               style: GoogleFonts.poppins(
-                fontSize: 16.sp,
+                fontSize: fontSize ?? 16.sp,
                 fontWeight: FontWeight.w600,
                 color: textColor ?? Colors.white,
               ),
