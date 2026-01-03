@@ -3,24 +3,21 @@ import 'package:get/get.dart';
 class ProductEditController extends GetxController {
   RxBool offerDiscount = false.obs;
   RxBool inStock = true.obs;
-
-  RxString selectedSizeOffer = 'Small'.obs;
-  RxList<String> selectedSizes = <String>[].obs;
-  RxInt selectedColor = 0.obs;
+final selectedIndex = (-1).obs;
+final selectedAttributes = 0.obs;
 
   RxString category = ''.obs;
 
+  void changeIndex(int index) {
+    selectedIndex.value = index;
+  }
+  void changeAttributes(int index) {
+    selectedAttributes.value = index;
+  }
   void toggleDiscount(bool v) {
     offerDiscount.value = v;
   }
 
-  void toggleSize(String size) {
-    if (selectedSizes.contains(size)) {
-      selectedSizes.remove(size);
-    } else {
-      selectedSizes.add(size);
-    }
-  }
 
   void setCategory(String value) {
     category.value = value;

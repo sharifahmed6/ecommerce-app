@@ -27,6 +27,8 @@ abstract class Routes {
   static const STORE_SETTING_SCREEN = _Paths.STORE_SETTING_SCREEN;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const APPEARANCE_BRANDING = _Paths.APPEARANCE_BRANDING;
+  static const AUTH_SELECTED_COUNTRY = _Paths.AUTH_SELECTED_COUNTRY;
+  static const AUTH_SELECTED_CURRENCY = _Paths.AUTH_SELECTED_CURRENCY;
 }
 
 abstract class _Paths {
@@ -55,4 +57,6 @@ abstract class _Paths {
   static const STORE_SETTING_SCREEN = '/store-setting-screen';
   static const EDIT_PROFILE = '/edit-profile';
   static const APPEARANCE_BRANDING = '/appearance-branding';
+  static const AUTH_SELECTED_COUNTRY = '/selected-country';
+  static const AUTH_SELECTED_CURRENCY = '/selected-currency';
 }

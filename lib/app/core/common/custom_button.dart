@@ -75,6 +75,7 @@ class CustomButton extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: textColor ?? Colors.white,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),

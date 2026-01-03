@@ -13,6 +13,7 @@ class CustomFormFeild extends StatelessWidget {
      this.obscureText = false,
      this.onChange,
      this.imageColors,
+     this.maxLine,
   });
 
   final String text;
@@ -23,19 +24,21 @@ class CustomFormFeild extends StatelessWidget {
    TextEditingController? controller;
    final VoidCallback? onChange;
    Color? imageColors;
+   int? maxLine;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
+      maxLines: maxLine,
       decoration: InputDecoration(
         suffixIcon: GestureDetector(
           onTap: onChange,
             child: Icon(obsecureIcon)
         ),
         prefixIcon: _prefixWidget(),
-        hint: Text(text),
+        hint: TextTitleSmall(text: text, color: const Color(0xff636F85)),
       ),
     );
   }

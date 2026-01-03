@@ -18,6 +18,10 @@ import '../modules/auth/gmail_selected_screen/bindings/auth_gmail_selected_scree
 import '../modules/auth/gmail_selected_screen/views/auth_gmail_selected_screen_view.dart';
 import '../modules/auth/login_screen/bindings/auth_login_screen_binding.dart';
 import '../modules/auth/login_screen/views/auth_login_screen_view.dart';
+import '../modules/auth/selected_country/bindings/auth_selected_country_binding.dart';
+import '../modules/auth/selected_country/views/auth_selected_country_view.dart';
+import '../modules/auth/selected_currency/bindings/auth_selected_currency_binding.dart';
+import '../modules/auth/selected_currency/views/auth_selected_currency_view.dart';
 import '../modules/auth/sign_otp/bindings/auth_sign_otp_binding.dart';
 import '../modules/auth/sign_otp/views/auth_sign_otp_view.dart';
 import '../modules/auth/signup_screen/bindings/auth_signup_screen_binding.dart';
@@ -176,6 +180,16 @@ class AppPages {
       name: _Paths.APPEARANCE_BRANDING,
       page: () => const AppearanceBrandingView(),
       binding: AppearanceBrandingBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_SELECTED_COUNTRY,
+      page: () => const AuthSelectedCountryView(),
+      binding: AuthSelectedCountryBinding(),
+    ),
+    GetPage(
+      name: _Paths.AUTH_SELECTED_CURRENCY,
+      page: () => const AuthSelectedCurrencyView(),
+      binding: AuthSelectedCurrencyBinding(),
     ),
   ];
 }

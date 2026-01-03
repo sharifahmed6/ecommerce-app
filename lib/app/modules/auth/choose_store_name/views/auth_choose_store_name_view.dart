@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -80,6 +82,30 @@ class AuthChooseStoreNameView extends GetView<AuthChooseStoreNameController> {
                 ),
                 SizedBox(height: 16.h),
                 TextTitleSmall(
+                  text: 'Select Your business category',
+                  color: Color(0xff1E1E1E),
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+                SizedBox(height: 8.h),
+                DropdownButtonFormField<String>(
+                  hint: Text('Select your business category'),
+                    dropdownColor: Colors.white,
+                    style: GoogleFonts.poppins(
+                      color: Color(0xff636F85),
+                    ),
+                    items: controller.menuList.map((country){
+                      return DropdownMenuItem<String>(
+                        value: country,
+                        child: TextTitleSmall(text:country,fontSize: 16,fontWeight: FontWeight.w500,),
+                      );
+                    }).toList(),
+                    onChanged: (value){
+                      controller.selectedCategory.value = value ?? '';
+                      print('$value');
+                    },
+                ),
+                TextTitleSmall(
                   text: 'City',
                   color: Color(0xff1E1E1E),
                   fontSize: 16.sp,
@@ -91,13 +117,92 @@ class AuthChooseStoreNameView extends GetView<AuthChooseStoreNameController> {
                 ),
                 SizedBox(height: screenHeight * 0.12),
                 CustomButton(text: 'Save',onTap: (){
-                  Get.offNamed(Routes.BOTTOM_NAVBAR);
+                  showSuccessDialog(context);
                 },),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+  void showSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withOpacity(0.2),
+      builder: (context) {
+        return Stack(
+          children: [
+            // 🔥 Background Blur
+            BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+              child: Container(
+                color: Colors.black.withOpacity(0), // must be transparent
+              ),
+            ),
+
+            // Dialog UI
+            Center(
+              child: AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                content: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/images/success_alert_image.png',
+                        height: 100.h,
+                        width: 100.w,
+                      ),
+                      SizedBox(height: 16.h),
+                      TextTitleSmall(
+                        text: 'Create Your Store',
+                        fontSize: 20,
+                        color: Color(0xff1E1E1E),
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(height: 8.h),
+                      TextTitleSmall(
+                        text: 'Waiting a moment...',
+                        color: Color(0xff636F85),
+                        textAlign: TextAlign.center,
+                      ),
+                      TextTitleSmall(
+                        text: 'Al-powered setup with smart recommendations',
+                        color: Color(0xff636F85),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 16.h),
+                      CustomButton(text: 'Let\'s Start!',onTap: (){
+                        Get.offAllNamed(Routes.BOTTOM_NAVBAR);
+                      },),
+                      SizedBox(height: 16.h),
+                      Container(
+                        padding: EdgeInsets.all(10.w),
+                        decoration: BoxDecoration(
+                          color: Color(0xffF3F4F6),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: TextTitleSmall(
+                          text: '💎 Cost: 5 Tokens | Your balance: 25 Tokens',
+                          fontSize: 14.sp,
+                          color: Color(0xff1E1E1E),
+                          fontWeight: FontWeight.w500,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

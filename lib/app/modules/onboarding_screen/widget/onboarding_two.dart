@@ -36,67 +36,69 @@ class OnboardingTwo extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: GoogleFonts.poppins(
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xff000000),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        style: GoogleFonts.poppins(
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xff000000),
+                        ),
+                        children: [
+                          TextSpan(
+                            text: 'Get paid ',
+                            style: GoogleFonts.poppins(
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xff000000),
+                            ),
+                          ),
+                          WidgetSpan(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primary,
+                                  borderRadius: BorderRadius.circular(15.r),
+                                ),
+                                child: Text('securely',style: GoogleFonts.poppins(
+                                  fontSize: 24.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),),
+                              )
+                          ),
+                          TextSpan(
+                            text: ' with Wave, PayPal or Paystack',
+                            style: GoogleFonts.poppins(
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xff000000),
+                            ),
+                          ),
+                        ],
                       ),
-                      children: [
-                        TextSpan(
-                          text: 'Get paid ',
-                          style: GoogleFonts.poppins(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xff000000),
-                          ),
-                        ),
-                        WidgetSpan(
-                            child: Container(
-                              padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary,
-                                borderRadius: BorderRadius.circular(15.r),
-                              ),
-                              child: Text('securely',style: GoogleFonts.poppins(
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                              ),),
-                            )
-                        ),
-                        TextSpan(
-                          text: ' with Wave, PayPal or Paystack',
-                          style: GoogleFonts.poppins(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xff000000),
-                          ),
-                        ),
-                      ],
                     ),
-                  ),
-                  SizedBox(height: 8.h),
-                  Text(
-                    'Lorem ipsum dolor sit amet conse ctetur. Senectus sed vitae enim.',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.poppins(
-                      fontSize: 16.sp,
-                      color: Color(0xff000000).withAlpha(146),
+                    SizedBox(height: 8.h),
+                    Text(
+                      'Lorem ipsum dolor sit amet conse ctetur. Senectus sed vitae enim.',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.poppins(
+                        fontSize: 16.sp,
+                        color: Color(0xff000000).withAlpha(146),
+                      ),
                     ),
-                  ),
-                  SizedBox(height: screenHeight * 0.1),
-                  CustomButton(text: 'Get Started',onTap: (){
-                    Get.toNamed(Routes.AUTH_GMAIL_SELECTED_SCREEN);
-                  },)
-                ],
+                    SizedBox(height: screenHeight * 0.1),
+                    CustomButton(text: 'Get Started',onTap: (){
+                      Get.toNamed(Routes.AUTH_GMAIL_SELECTED_SCREEN);
+                    },)
+                  ],
+                ),
               ),
             ),
           ),

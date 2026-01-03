@@ -20,101 +20,106 @@ class AuthGmailSelectedScreenView
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(14.0.w),
-          child: Column(
-            children: [
-              _selectedLanguageDropdownButon(),
-              Container(
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xff000000).withAlpha(56),
-                      offset: Offset(2, 2),
-                      blurRadius: 80,
-                      spreadRadius: -50,
-                    ),
-                  ],
-                ),
-                child: SvgPicture.asset(ImageUrl.loginScreen),
-              ),
-              TextTitle(text: 'Your Mini Stores Partner'),
-              SizedBox(height: screenHeight * 0.02),
-              TextTitleSmall(text: 'Create Easily, Manage Fastly.'),
-              SizedBox(height: screenHeight * 0.02),
-              _socialMediaCard(
-                text: 'Continue with Google',
-                icon: Icons.email_outlined,
-                onTap: () {},
-              ),
-              SizedBox(height: screenHeight * 0.02),
-              Row(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Divider(
-                      color: Color(0xff000000).withAlpha((2.56 * 15).toInt()),
-                    ),
-                  ),
-                  SizedBox(width: screenHeight * 0.02),
-                  TextTitleSmall(
-                    text: 'OR',
-                    color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(width: screenHeight * 0.02),
-                  Expanded(
-                    flex: 2,
-                    child: Divider(
-                      color: Color(0xff000000).withAlpha((2.56 * 15).toInt()),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: screenHeight * 0.02),
-              _socialMediaCard(
-                text: 'Continue with Facebook',
-                imagePath: ImageUrl.facebookLogo,
-                onTap: () {},
-              ),
-              SizedBox(height: screenHeight * 0.019),
-              _socialMediaCard(
-                text: 'Continue with Google',
-                imagePath: ImageUrl.googleLogo,
-                onTap: () {},
-              ),
-              SizedBox(height: screenHeight * 0.019),
-              _socialMediaCard(
-                text: 'Continue  with Apple',
-                icon: Icons.apple,
-                onTap: () {},
-              ),
-              SizedBox(height: screenHeight * 0.05),
-              RichText(
-                text: TextSpan(
-                  text: 'Already a member? ',
-                  style: GoogleFonts.poppins(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(
-                      0xff000000,
-                    ).withAlpha((2.56 * 66).toInt()),
-                  ),
-                  children: [
-                    TextSpan(
-                      text: 'Login',
-                      style: GoogleFonts.poppins(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xff0052FF),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _selectedLanguageDropdownButon(),
+                Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xff000000).withAlpha(56),
+                        offset: Offset(2, 2),
+                        blurRadius: 80,
+                        spreadRadius: -50,
                       ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                           Get.toNamed(Routes.AUTH_LOGIN_SCREEN);
-                        },
+                    ],
+                  ),
+                  child: SvgPicture.asset(ImageUrl.loginScreen),
+                ),
+                TextTitle(text: 'Your Mini Stores Partner'),
+                SizedBox(height: screenHeight * 0.02),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 0),
+                  child: TextTitleSmall(text: '🎁 New users get 25 free tokens + first month free!',textAlign: TextAlign.center,fontSize: 16,color: Color(0xff263238),),
+                ),
+                SizedBox(height: screenHeight * 0.02),
+                _socialMediaCard(
+                  text: 'Continue with Google',
+                  icon: Icons.email_outlined,
+                  onTap: () {},
+                ),
+                SizedBox(height: screenHeight * 0.02),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Divider(
+                        color: Color(0xff000000).withAlpha((2.56 * 15).toInt()),
+                      ),
+                    ),
+                    SizedBox(width: screenHeight * 0.02),
+                    TextTitleSmall(
+                      text: 'OR',
+                      color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(width: screenHeight * 0.02),
+                    Expanded(
+                      flex: 2,
+                      child: Divider(
+                        color: Color(0xff000000).withAlpha((2.56 * 15).toInt()),
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                SizedBox(height: screenHeight * 0.02),
+                _socialMediaCard(
+                  text: 'Continue with Facebook',
+                  imagePath: ImageUrl.facebookLogo,
+                  onTap: () {},
+                ),
+                SizedBox(height: screenHeight * 0.019),
+                _socialMediaCard(
+                  text: 'Continue with Google',
+                  imagePath: ImageUrl.googleLogo,
+                  onTap: () {},
+                ),
+                SizedBox(height: screenHeight * 0.019),
+                _socialMediaCard(
+                  text: 'Continue  with Apple',
+                  icon: Icons.apple,
+                  onTap: () {},
+                ),
+                SizedBox(height: screenHeight * 0.05),
+                RichText(
+                  text: TextSpan(
+                    text: 'Already a member? ',
+                    style: GoogleFonts.poppins(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(
+                        0xff000000,
+                      ).withAlpha((2.56 * 66).toInt()),
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'Login',
+                        style: GoogleFonts.poppins(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xff0052FF),
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                             Get.toNamed(Routes.AUTH_LOGIN_SCREEN);
+                          },
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

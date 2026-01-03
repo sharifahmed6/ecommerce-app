@@ -75,9 +75,7 @@ class OrderScreenView extends GetView<OrderScreenController> {
               }),
             ),
           )),
-
           SizedBox(height: 16.h),
-
           // ---------- CONTENT (IMPORTANT FIX) ----------
           Expanded(
             child: Obx(() {

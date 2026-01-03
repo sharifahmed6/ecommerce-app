@@ -243,102 +243,106 @@ class HomeView extends GetView<HomeController> {
                   ),
                   SizedBox(
                     height: 180,
-                    child: Obx(() => BarChart(
-                      BarChartData(
-                        alignment: BarChartAlignment.spaceAround,
-                        maxY: 70,
-                        barTouchData: BarTouchData(enabled: false),
-                        titlesData: FlTitlesData(
-                          show: true,
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              getTitlesWidget: (value, meta) {
-                                const days = [
-                                  'S',
-                                  'M',
-                                  'T',
-                                  'W',
-                                  'T',
-                                  'F',
-                                  'S',
-                                ];
-                                if (value.toInt() >= 0 &&
-                                    value.toInt() < days.length) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(top: 8),
-                                    child: Text(
-                                      days[value.toInt()],
+                    child: Obx(
+                      () => BarChart(
+                        BarChartData(
+                          alignment: BarChartAlignment.spaceAround,
+                          maxY: 70,
+                          barTouchData: BarTouchData(enabled: false),
+                          titlesData: FlTitlesData(
+                            show: true,
+                            bottomTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                getTitlesWidget: (value, meta) {
+                                  const days = [
+                                    'S',
+                                    'M',
+                                    'T',
+                                    'W',
+                                    'T',
+                                    'F',
+                                    'S',
+                                  ];
+                                  if (value.toInt() >= 0 &&
+                                      value.toInt() < days.length) {
+                                    return Padding(
+                                      padding: EdgeInsets.only(top: 8),
+                                      child: Text(
+                                        days[value.toInt()],
+                                        style: TextStyle(
+                                          color: Colors.grey[600],
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return Text('');
+                                },
+                              ),
+                            ),
+                            leftTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                reservedSize: 28,
+                                getTitlesWidget: (value, meta) {
+                                  if (value % 20 == 0) {
+                                    return Text(
+                                      '${value.toInt()}',
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                         fontSize: 11,
                                       ),
-                                    ),
-                                  );
-                                }
-                                return Text('');
-                              },
-                            ),
-                          ),
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 28,
-                              getTitlesWidget: (value, meta) {
-                                if (value % 20 == 0) {
-                                  return Text(
-                                    '${value.toInt()}',
-                                    style: TextStyle(
-                                      color: Colors.grey[600],
-                                      fontSize: 11,
-                                    ),
-                                  );
-                                }
-                                return Text('');
-                              },
-                            ),
-                          ),
-                          topTitles: AxisTitles(
-                              sideTitles: SideTitles(showTitles: false)),
-                          rightTitles: AxisTitles(
-                              sideTitles: SideTitles(showTitles: false)),
-                        ),
-                        gridData: FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                          horizontalInterval: 20,
-                          getDrawingHorizontalLine: (value) {
-                            return FlLine(
-                              color: Colors.grey[200],
-                              strokeWidth: 1,
-                            );
-                          },
-                        ),
-                        borderData: FlBorderData(show: false),
-                        barGroups: List.generate(
-                          controller.salesData.length,
-                              (index) => BarChartGroupData(
-                            x: index,
-                            barRods: [
-                              BarChartRodData(
-                                toY: controller.salesData[index],
-                                color: Colors.white,
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xff0052FF),
-                                    Color(0xff8EC5FF),
-                                  ],
-                                  begin: Alignment.bottomCenter,
-                                  end: Alignment.topCenter,
-                                ),
-                                width: 30.w,
-                                borderRadius: BorderRadius.circular(4),
+                                    );
+                                  }
+                                  return Text('');
+                                },
                               ),
-                            ],
+                            ),
+                            topTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                            rightTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                          ),
+                          gridData: FlGridData(
+                            show: true,
+                            drawVerticalLine: false,
+                            horizontalInterval: 20,
+                            getDrawingHorizontalLine: (value) {
+                              return FlLine(
+                                color: Colors.grey[200],
+                                strokeWidth: 1,
+                              );
+                            },
+                          ),
+                          borderData: FlBorderData(show: false),
+                          barGroups: List.generate(
+                            controller.salesData.length,
+                            (index) => BarChartGroupData(
+                              x: index,
+                              barRods: [
+                                BarChartRodData(
+                                  toY: controller.salesData[index],
+                                  color: Colors.white,
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color(0xff0052FF),
+                                      Color(0xff8EC5FF),
+                                    ],
+                                    begin: Alignment.bottomCenter,
+                                    end: Alignment.topCenter,
+                                  ),
+                                  width: 30.w,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    )),
+                    ),
                   ),
                   SizedBox(height: 20.h),
                   TextTitleSmall(
@@ -404,24 +408,44 @@ class HomeView extends GetView<HomeController> {
                   ),
                 ],
               ),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      Get.toNamed(Routes.NOTIFICATION_SCREEN);
-                    },
-                    child: _circleIcon(Icons.notifications_none_outlined),
-                  ),
-                  SizedBox(width: 10.w),
-                  _circleIcon(Icons.settings),
-                ],
+      Row(
+        children: [
+          GestureDetector(
+            onTap: () {
+              Get.toNamed(Routes.NOTIFICATION_SCREEN);
+            },
+            child: _circleIconWithBadge(
+              child: SvgPicture.asset(
+                'assets/images/notification_icon.svg',
+                color: Colors.white,
+                height: 15.h,
+                width: 15.w,
               ),
+              badgeText: '4', // example notification count
+            ),
+          ),
+          SizedBox(width: 10.w),
+          GestureDetector(
+            onTap: () {
+              Get.toNamed(Routes.DISCOUNT_LIST_SCREEN);
+            },
+            child: _circleIconWithBadge(
+              child: SvgPicture.asset(
+                'assets/images/percent.svg',
+                height: 15.h,
+                width: 15.w,
+                color: Colors.white,
+              ),
+              badgeText: '3', // example percent badge
+            ),
+          ),
+        ],
+      ),
             ],
           ),
 
           SizedBox(height: 24.h),
 
-          // 🏪 STORE INFO
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -580,19 +604,51 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  // ================= HELPERS =================
-  Widget _circleIcon(IconData icon) {
-    return Container(
-      height: 38.h,
-      width: 38.w,
-      decoration: BoxDecoration(
-        color: const Color(0xff014AE5),
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white24),
-      ),
-      child: Icon(icon, color: Colors.white),
+// ================= HELPERS =================
+  Widget _circleIconWithBadge({
+    required Widget child,
+    String badgeText = '',
+  }) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          height: 38.h,
+          width: 38.w,
+          decoration: BoxDecoration(
+            color: const Color(0xff014AE5),
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: Color(0xff2667F2).withAlpha((2.56 * 69).toInt()),
+            ),
+          ),
+          child: Center(child: child),
+        ),
+        if (badgeText.isNotEmpty)
+          Positioned(
+            right: -2.w,
+            top: -2.h,
+            child: Container(
+              padding: EdgeInsets.all(2.h),
+              decoration: BoxDecoration(
+                color: Colors.red,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 1),
+              ),
+              child: Text(
+                badgeText,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
+
 }
 
 // ================= CARD =================

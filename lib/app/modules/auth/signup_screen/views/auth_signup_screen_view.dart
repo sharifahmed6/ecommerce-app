@@ -26,7 +26,7 @@ class AuthSignupScreenView extends GetView<AuthSignupScreenController> {
           Positioned.fill(
             child: FractionallySizedBox(
               alignment: Alignment.topCenter,
-              heightFactor: 0.25,
+              heightFactor: 0.30,
               child: Container(
                 color: const Color(0xff0052FF),
                 child: Center(
@@ -48,147 +48,149 @@ class AuthSignupScreenView extends GetView<AuthSignupScreenController> {
                 ),
               ),
               child: Form(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(child: TextTitle(text: 'Get Back To Account')),
-                    SizedBox(height: screenHeight * 0.02),
-                    TextTitleSmall(text: 'Email'),
-                    SizedBox(height: screenHeight * 0.01),
-                    CustomFormFeild(
-                      text: 'Email Address',
-                      icon: Icons.email_outlined,
-                    ),
-                    SizedBox(height: screenHeight * 0.01),
-                    TextTitleSmall(text: 'Phone Number'),
-                    SizedBox(height: screenHeight * 0.01),
-                    CustomFormFeild(
-                      text: 'Phone Number',
-                      icon: Icons.email_outlined,
-                    ),
-                    SizedBox(height: screenHeight * 0.01),
-                    TextTitleSmall(text: 'Password'),
-                    SizedBox(height: screenHeight * 0.01),
-                   Obx(()=>  CustomFormFeild(
-                     obsecureIcon: controller.passwordObSecureText.value
-                         ? Icons.visibility_off
-                         : Icons.visibility,
-                     obscureText: controller.passwordObSecureText.value,
-                     text: 'Enter your password',
-                     imagePath: 'assets/images/password_Icon.png',
-                     onChange: (){
-                       controller.passwordObSecureText.value = !controller.passwordObSecureText.value;
-                     },
-                   )),
-                    SizedBox(height: screenHeight * 0.01),
-                    TextTitleSmall(text: 'Confirm Password'),
-                    SizedBox(height: screenHeight * 0.01),
-                    Obx(()=>  CustomFormFeild(
-                      obsecureIcon: controller.confirmPasswordObSecureText.value
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                      obscureText: controller.confirmPasswordObSecureText.value,
-                      text: 'Enter your Confirm Password',
-                      imagePath: 'assets/images/password_Icon.png',
-                      onChange: (){
-                        controller.confirmPasswordObSecureText.value = !controller.confirmPasswordObSecureText.value;
-                      },
-                    )),
-                    SizedBox(height: screenHeight * 0.016),
-                    Obx(()=> Row(
-                      children: [
-                        Checkbox(
-                          value: controller.isChecked.value,
-                          onChanged: (value) {
-                            controller.isChecked.value = value!;
-                          },
-                          focusColor: Color(0xff0052FF),
-                          activeColor: Colors.white,
-                          checkColor: Colors.black,
-                          fillColor: WidgetStateProperty.all(
-                            Colors.white,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(child: TextTitle(text: 'Get Back To Account')),
+                      SizedBox(height: screenHeight * 0.02),
+                      TextTitleSmall(text: 'Email'),
+                      SizedBox(height: screenHeight * 0.01),
+                      CustomFormFeild(
+                        text: 'Email Address',
+                        icon: Icons.email_outlined,
+                      ),
+                      SizedBox(height: screenHeight * 0.01),
+                      TextTitleSmall(text: 'Phone Number'),
+                      SizedBox(height: screenHeight * 0.01),
+                      CustomFormFeild(
+                        text: 'Phone Number',
+                        icon: Icons.email_outlined,
+                      ),
+                      SizedBox(height: screenHeight * 0.01),
+                      TextTitleSmall(text: 'Password'),
+                      SizedBox(height: screenHeight * 0.01),
+                     Obx(()=>  CustomFormFeild(
+                       obsecureIcon: controller.passwordObSecureText.value
+                           ? Icons.visibility_off
+                           : Icons.visibility,
+                       obscureText: controller.passwordObSecureText.value,
+                       text: 'Enter your password',
+                       imagePath: 'assets/images/password_Icon.png',
+                       onChange: (){
+                         controller.passwordObSecureText.value = !controller.passwordObSecureText.value;
+                       },
+                     )),
+                      SizedBox(height: screenHeight * 0.01),
+                      TextTitleSmall(text: 'Confirm Password'),
+                      SizedBox(height: screenHeight * 0.01),
+                      Obx(()=>  CustomFormFeild(
+                        obsecureIcon: controller.confirmPasswordObSecureText.value
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        obscureText: controller.confirmPasswordObSecureText.value,
+                        text: 'Enter your Confirm Password',
+                        imagePath: 'assets/images/password_Icon.png',
+                        onChange: (){
+                          controller.confirmPasswordObSecureText.value = !controller.confirmPasswordObSecureText.value;
+                        },
+                      )),
+                      SizedBox(height: screenHeight * 0.016),
+                      Obx(()=> Row(
+                        children: [
+                          Checkbox(
+                            value: controller.isChecked.value,
+                            onChanged: (value) {
+                              controller.isChecked.value = value!;
+                            },
+                            focusColor: Color(0xff0052FF),
+                            activeColor: Colors.white,
+                            checkColor: Colors.black,
+                            fillColor: WidgetStateProperty.all(
+                              Colors.white,
+                            ),
+                            side: BorderSide(color: Color(0xff0052FF)),
                           ),
-                          side: BorderSide(color: Color(0xff0052FF)),
-                        ),
-                        Expanded(
-                          child: RichText(
-                              text: TextSpan(
-                                  text: 'I agree with ',
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w400,
-                                      color: Color(0xff000000).withAlpha((2.56 * 66).toInt())
-                                  ),
-                                  children: [
-                                    TextSpan(
-                                        text: 'Terms & Conditions',
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w600,
-                                          color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
-                                          decoration: TextDecoration.underline,
-                                        ),
-                                        recognizer: TapGestureRecognizer()
-                                          ..onTap = () {
-                                            // Get.toNamed(Routes.AUTH_TERMS_CONDITION_SCREEN);
-                                          }
-                                    ),
-                                    TextSpan(
-                                      text: ' and ',
-                                      style: GoogleFonts.poppins(
+                          Expanded(
+                            child: RichText(
+                                text: TextSpan(
+                                    text: 'I agree with ',
+                                    style: GoogleFonts.poppins(
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w400,
-                                        color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
-                                      ),
+                                        color: Color(0xff000000).withAlpha((2.56 * 66).toInt())
                                     ),
-                                    TextSpan(
-                                        text: 'Privacy Policy',
+                                    children: [
+                                      TextSpan(
+                                          text: 'Terms & Conditions',
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
+                                            decoration: TextDecoration.underline,
+                                          ),
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {
+                                              // Get.toNamed(Routes.AUTH_TERMS_CONDITION_SCREEN);
+                                            }
+                                      ),
+                                      TextSpan(
+                                        text: ' and ',
                                         style: GoogleFonts.poppins(
                                           fontSize: 14.sp,
-                                          fontWeight: FontWeight.w600,
-                                          decoration: TextDecoration.underline,
+                                          fontWeight: FontWeight.w400,
                                           color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
-                                        )
-                                    )
-                                  ]
-                              )
-                          ),
-                        )
-                      ],
-                    )),
-                    SizedBox(height: screenHeight * 0.02),
-                    CustomButton(text: 'Register', onTap: () {
-                      Get.toNamed(Routes.AUTH_SIGN_OTP);
-                    }),
-                    SizedBox(height: screenHeight * 0.02),
-                    Center(
-                      child: RichText(
-                        text: TextSpan(
-                          text: 'Already a member? ',
-                          style: GoogleFonts.poppins(
-                            fontSize: 16.sp,
-                            color: Color(0xff080A12),
-                            fontWeight: FontWeight.w400,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: 'Login',
-                              style: GoogleFonts.poppins(
-                                fontSize: 16.sp,
-                                color: Color(0xff0052FF),
-                                fontWeight: FontWeight.w600,
-                              ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  Get.toNamed(Routes.AUTH_LOGIN_SCREEN);
-                                },
+                                        ),
+                                      ),
+                                      TextSpan(
+                                          text: 'Privacy Policy',
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                            decoration: TextDecoration.underline,
+                                            color: Color(0xff000000).withAlpha((2.56 * 66).toInt()),
+                                          )
+                                      )
+                                    ]
+                                )
                             ),
-                          ],
+                          )
+                        ],
+                      )),
+                      SizedBox(height: screenHeight * 0.02),
+                      CustomButton(text: 'Register', onTap: () {
+                        Get.toNamed(Routes.AUTH_SELECTED_COUNTRY);
+                      }),
+                      SizedBox(height: screenHeight * 0.02),
+                      Center(
+                        child: RichText(
+                          text: TextSpan(
+                            text: 'Already a member? ',
+                            style: GoogleFonts.poppins(
+                              fontSize: 16.sp,
+                              color: Color(0xff080A12),
+                              fontWeight: FontWeight.w400,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Login',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16.sp,
+                                  color: Color(0xff0052FF),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Get.toNamed(Routes.AUTH_LOGIN_SCREEN);
+                                  },
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
