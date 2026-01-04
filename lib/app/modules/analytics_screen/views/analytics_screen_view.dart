@@ -17,124 +17,125 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Text(
-          'Analytics',
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
+        title: TextTitleSmall(
+          text: 'Analytics',
+          fontWeight: FontWeight.w600,
+          fontSize: 18,
         ),
         actions: [
-          Obx(() => Container(
-            margin: EdgeInsets.only(right: 16),
-            child: PopupMenuButton<String>(
-              offset: Offset(0, 50),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey[300]!),
-                  borderRadius: BorderRadius.circular(8),
+          Obx(
+            () => Container(
+              margin: EdgeInsets.only(right: 16),
+              child: PopupMenuButton<String>(
+                offset: Offset(0, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      controller.selectedDays.value,
-                      style: TextStyle(
-                        color: Colors.black87,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey[300]!),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextTitleSmall(
+                        text: controller.selectedDays.value,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
-                    ),
-                    SizedBox(width: 6),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      color: Colors.black87,
-                      size: 20,
-                    ),
-                  ],
+                      SizedBox(width: 6.w),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Colors.black87,
+                        size: 20.sp,
+                      ),
+                    ],
+                  ),
                 ),
+                onSelected: (value) {
+                  controller.changeDays(value);
+                },
+                itemBuilder: (BuildContext context) {
+                  return controller.dayOptions.map((String option) {
+                    return PopupMenuItem<String>(
+                      value: option,
+                      child: Row(
+                        children: [
+                          if (controller.selectedDays.value == option)
+                            Icon(Icons.check, color: Colors.blue, size: 20.sp),
+                          if (controller.selectedDays.value == option)
+                            SizedBox(width: 8.w),
+                          Text(
+                            option,
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              fontWeight:
+                                  controller.selectedDays.value == option
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                              color: controller.selectedDays.value == option
+                                  ? Colors.blue
+                                  : Colors.black87,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList();
+                },
               ),
-              onSelected: (value) {
-                controller.changeDays(value);
-              },
-              itemBuilder: (BuildContext context) {
-                return controller.dayOptions.map((String option) {
-                  return PopupMenuItem<String>(
-                    value: option,
-                    child: Row(
-                      children: [
-                        if (controller.selectedDays.value == option)
-                          Icon(
-                            Icons.check,
-                            color: Colors.blue,
-                            size: 20,
-                          ),
-                        if (controller.selectedDays.value == option)
-                          SizedBox(width: 8),
-                        Text(
-                          option,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: controller.selectedDays.value == option
-                                ? FontWeight.w600
-                                : FontWeight.normal,
-                            color: controller.selectedDays.value == option
-                                ? Colors.blue
-                                : Colors.black87,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList();
-              },
             ),
-          )),
+          ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Metric Cards Row
-            Obx(() => Row(
-              children: [
-                Expanded(
-                  child: _buildMetricCard(
-                    image: SvgPicture.asset('assets/images/total_revenue.svg'),
-                    iconColor: Colors.blue,
-                    iconBg: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
-                    label: 'Total Revenue',
-                    value: '\$${controller.totalRevenue.value.toStringAsFixed(2)}',
-                    change: '+${controller.revenueChange.value.toInt()}%',
-                    isPositive: true,
+            Obx(
+              () => Row(
+                children: [
+                  Expanded(
+                    child: _buildMetricCard(
+                      image: SvgPicture.asset(
+                        'assets/images/total_revenue.svg',
+                      ),
+                      iconColor: Colors.blue,
+                      iconBg: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
+                      label: 'Total Revenue',
+                      value:
+                          '\$${controller.totalRevenue.value.toStringAsFixed(2)}',
+                      change: '${controller.revenueChange.value.toInt()}%',
+                      isPositive: true,
+                    ),
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: _buildMetricCard(
-                    image: SvgPicture.asset('assets/images/total_orders.svg'),
-                    iconColor: Colors.blue,
-                    iconBg: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
-                    label: 'Total Orders',
-                    value: '${controller.totalOrders.value}',
-                    change: '+${controller.ordersChange.value.toInt()}%',
-                    isPositive: true,
+                  SizedBox(width: 12..w),
+                  Expanded(
+                    child: _buildMetricCard(
+                      image: SvgPicture.asset('assets/images/total_orders.svg'),
+                      iconColor: Colors.blue,
+                      iconBg: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
+                      label: 'Total Orders',
+                      value: '${controller.totalOrders.value}',
+                      change: '+${controller.ordersChange.value.toInt()}%',
+                      isPositive: true,
+                    ),
                   ),
-                ),
-              ],
-            )),
-            SizedBox(height: 16),
+                ],
+              ),
+            ),
+            SizedBox(height: 16.h),
 
             // Sales Overview Card
             Container(
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12.r),
@@ -152,113 +153,153 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextTitleSmall(text: 'Sales Overview',fontSize: 18,fontWeight: FontWeight.w600,),
-                      TextTitleSmall(text: 'Mon-Sun',color: Color(0xff636F85),),
+                      TextTitleSmall(
+                        text: 'Sales Overview',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      TextTitleSmall(text: 'Mon-Sun', color: Color(0xff636F85)),
                     ],
                   ),
-                  SizedBox(height: 8),
-                  TextTitleSmall(text: '\$${controller.salesOverview.value.toStringAsFixed(0)}',fontSize: 24,fontWeight: FontWeight.w700,),
-                  TextTitleSmall(text: 'Average daily sales \$${controller.avgDailySales.value.toStringAsFixed(0)}',color: Color(0xff636F85),),
-                  SizedBox(height: 20),
+                  SizedBox(height: 8.h),
+                  TextTitleSmall(
+                    text:
+                        '\$${controller.salesOverview.value.toStringAsFixed(0)}',
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  TextTitleSmall(
+                    text:
+                        'Average daily sales \$${controller.avgDailySales.value.toStringAsFixed(0)}',
+                    color: Color(0xff636F85),
+                  ),
+                  SizedBox(height: 20.h),
                   // Chart
                   SizedBox(
                     height: 180,
-                    child: Obx(() => BarChart(
-                      BarChartData(
-                        alignment: BarChartAlignment.spaceAround,
-                        maxY: 70,
-                        barTouchData: BarTouchData(enabled: false),
-                        titlesData: FlTitlesData(
-                          show: true,
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              getTitlesWidget: (value, meta) {
-                                const days = [
-                                  'S',
-                                  'M',
-                                  'T',
-                                  'W',
-                                  'T',
-                                  'F',
-                                  'S',
-                                ];
-                                if (value.toInt() >= 0 &&
-                                    value.toInt() < days.length) {
-                                  return Padding(
-                                    padding: EdgeInsets.only(top: 8),
-                                    child: Text(
-                                      days[value.toInt()],
+                    child: Obx(
+                      () => BarChart(
+                        BarChartData(
+                          alignment: BarChartAlignment.spaceAround,
+                          maxY: 70,
+                          barTouchData: BarTouchData(
+                            enabled: true,
+                            touchTooltipData: BarTouchTooltipData(
+                              getTooltipColor: (BarChartGroupData barGroup) {
+                                return Colors.white;
+                              },
+                              tooltipPadding: EdgeInsets.symmetric(
+                                horizontal: 6.h,
+                                vertical: 6.w,
+                              ),
+                              tooltipMargin: 8,
+                              getTooltipItem:
+                                  (group, groupIndex, rod, rodIndex) {
+                                    return BarTooltipItem(
+                                      '${rod.toY.toInt()}\nTotal Sell',
+                                      TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    );
+                                  },
+                            ),
+                          ),
+                          titlesData: FlTitlesData(
+                            show: true,
+                            bottomTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                getTitlesWidget: (value, meta) {
+                                  const days = [
+                                    'S',
+                                    'M',
+                                    'T',
+                                    'W',
+                                    'T',
+                                    'F',
+                                    'S',
+                                  ];
+                                  if (value.toInt() >= 0 &&
+                                      value.toInt() < days.length) {
+                                    return Padding(
+                                      padding: EdgeInsets.only(top: 8),
+                                      child: Text(
+                                        days[value.toInt()],
+                                        style: TextStyle(
+                                          color: Colors.grey[600],
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return Text('');
+                                },
+                              ),
+                            ),
+                            leftTitles: AxisTitles(
+                              sideTitles: SideTitles(
+                                showTitles: true,
+                                reservedSize: 28,
+                                getTitlesWidget: (value, meta) {
+                                  if (value % 20 == 0) {
+                                    return Text(
+                                      '${value.toInt()}',
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                         fontSize: 11,
                                       ),
-                                    ),
-                                  );
-                                }
-                                return Text('');
-                              },
-                            ),
-                          ),
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 28,
-                              getTitlesWidget: (value, meta) {
-                                if (value % 20 == 0) {
-                                  return Text(
-                                    '${value.toInt()}',
-                                    style: TextStyle(
-                                      color: Colors.grey[600],
-                                      fontSize: 11,
-                                    ),
-                                  );
-                                }
-                                return Text('');
-                              },
-                            ),
-                          ),
-                          topTitles: AxisTitles(
-                              sideTitles: SideTitles(showTitles: false)),
-                          rightTitles: AxisTitles(
-                              sideTitles: SideTitles(showTitles: false)),
-                        ),
-                        gridData: FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                          horizontalInterval: 20,
-                          getDrawingHorizontalLine: (value) {
-                            return FlLine(
-                              color: Colors.grey[200],
-                              strokeWidth: 1,
-                            );
-                          },
-                        ),
-                        borderData: FlBorderData(show: false),
-                        barGroups: List.generate(
-                          controller.salesData.length,
-                              (index) => BarChartGroupData(
-                            x: index,
-                            barRods: [
-                              BarChartRodData(
-                                toY: controller.salesData[index],
-                                color: Colors.white,
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xff0052FF),
-                                    Color(0xff8EC5FF),
-                                  ],
-                                  begin: Alignment.bottomCenter,
-                                  end: Alignment.topCenter,
-                                ),
-                                width: 30.w,
-                                borderRadius: BorderRadius.circular(4),
+                                    );
+                                  }
+                                  return Text('');
+                                },
                               ),
-                            ],
+                            ),
+                            topTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                            rightTitles: AxisTitles(
+                              sideTitles: SideTitles(showTitles: false),
+                            ),
+                          ),
+                          gridData: FlGridData(
+                            show: true,
+                            drawVerticalLine: false,
+                            horizontalInterval: 20,
+                            getDrawingHorizontalLine: (value) {
+                              return FlLine(
+                                color: Colors.grey[200],
+                                strokeWidth: 1,
+                              );
+                            },
+                          ),
+                          borderData: FlBorderData(show: false),
+                          barGroups: List.generate(
+                            controller.salesData.length,
+                            (index) => BarChartGroupData(
+                              x: index,
+                              barRods: [
+                                BarChartRodData(
+                                  toY: controller.salesData[index],
+                                  color: Colors.white,
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color(0xff0052FF),
+                                      Color(0xff8EC5FF),
+                                    ],
+                                    begin: Alignment.bottomCenter,
+                                    end: Alignment.topCenter,
+                                  ),
+                                  width: 30.w,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    )),
+                    ),
                   ),
                 ],
               ),
@@ -282,15 +323,12 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Order Trends',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
+                  TextTitleSmall(
+                    text: 'Order Trends',
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: 16.h),
                   Row(
                     children: [
                       Expanded(
@@ -336,7 +374,7 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
             color: Color(0xff373737).withAlpha((2.56 * 4).toInt()),
@@ -360,31 +398,26 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
               ),
               Spacer(),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.
-                h),
+                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                 decoration: BoxDecoration(
-                  color: Colors.green[50],
-                  borderRadius: BorderRadius.circular(4),
+                  color: Color(0xff34A853).withAlpha((2.56 * 20).toInt()),
+                  borderRadius: BorderRadius.circular(4.r),
                 ),
-                child: Text(
-                  change,
-                  style: TextStyle(
-                    color: Colors.green[700],
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Row(
+                  children: [
+                    SvgPicture.asset('assets/images/sells_Increase.svg'),
+                    TextTitleSmall(
+                      text: change,
+                      color: Color(0xff34A853),
+                      fontSize: 12,
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
           SizedBox(height: 12),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
-          ),
+          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey[600])),
           SizedBox(height: 4),
           Text(
             value,
@@ -409,33 +442,27 @@ class AnalyticsScreenView extends GetView<AnalyticsScreenController> {
     return Row(
       children: [
         Container(
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(10.w),
           decoration: BoxDecoration(
             color: iconBg,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
           ),
-          child: Icon(icon, color: iconColor, size: 22),
+          child: SvgPicture.asset(
+            'assets/images/order_trends.svg',
+            color: iconColor,
+          ),
         ),
-        SizedBox(width: 12),
+        SizedBox(width: 12.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
+              TextTitleSmall(
+                text: value,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
               ),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
-                ),
-              ),
+              TextTitleSmall(text: label, color: Color(0xff636F85)),
             ],
           ),
         ),

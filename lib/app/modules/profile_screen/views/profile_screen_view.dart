@@ -24,8 +24,11 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
               children: [
                 // Header Section with white background
                 Container(
-                  color: Colors.white,
                   padding: EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

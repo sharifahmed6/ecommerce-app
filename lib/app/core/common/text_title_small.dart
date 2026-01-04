@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class TextTitleSmall extends StatelessWidget {
@@ -24,9 +25,9 @@ class TextTitleSmall extends StatelessWidget {
       text,
       textAlign: textAlign,
       style: GoogleFonts.inter(
-        fontSize: (fontSize ?? 14).sp, // default + ScreenUtil
+        fontSize: (fontSize ?? 14).sp,
         fontWeight: fontWeight ?? FontWeight.w400,
-        color: color ?? Color(0xff1E1E1E),
+        color: Get.isDarkMode ? Colors.white : color ?? Color(0xff1E1E1E),
       ),
     );
   }

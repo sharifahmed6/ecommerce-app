@@ -29,6 +29,12 @@ abstract class Routes {
   static const APPEARANCE_BRANDING = _Paths.APPEARANCE_BRANDING;
   static const AUTH_SELECTED_COUNTRY = _Paths.AUTH_SELECTED_COUNTRY;
   static const AUTH_SELECTED_CURRENCY = _Paths.AUTH_SELECTED_CURRENCY;
+  static const STORE_SETTING_THEME = _Paths.STORE_SETTING_THEME;
+  static const STORE_SETTING_SETUP_PAYMENTS =
+      _Paths.STORE_SETTING_SETUP_PAYMENTS;
+  static const STORE_SETTING_WHATSAPP_CONTACT =
+      _Paths.STORE_SETTING_WHATSAPP_CONTACT;
+  static const STORE_SETTING_TAX_SETTINGS = _Paths.STORE_SETTING_TAX_SETTINGS;
 }
 
 abstract class _Paths {
@@ -59,4 +65,8 @@ abstract class _Paths {
   static const APPEARANCE_BRANDING = '/appearance-branding';
   static const AUTH_SELECTED_COUNTRY = '/selected-country';
   static const AUTH_SELECTED_CURRENCY = '/selected-currency';
+  static const STORE_SETTING_THEME = '/theme';
+  static const STORE_SETTING_SETUP_PAYMENTS = '/setup-payments';
+  static const STORE_SETTING_WHATSAPP_CONTACT = '/whatsapp-contact';
+  static const STORE_SETTING_TAX_SETTINGS = '/tax-settings';
 }

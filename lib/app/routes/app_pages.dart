@@ -50,8 +50,16 @@ import '../modules/profile_screen/bindings/profile_screen_binding.dart';
 import '../modules/profile_screen/views/profile_screen_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
-import '../modules/store_setting_screen/bindings/store_setting_screen_binding.dart';
-import '../modules/store_setting_screen/views/store_setting_screen_view.dart';
+import '../modules/store_setting/setup_payments/bindings/store_setting_setup_payments_binding.dart';
+import '../modules/store_setting/setup_payments/views/store_setting_setup_payments_view.dart';
+import '../modules/store_setting/store_setting_screen/bindings/store_setting_screen_binding.dart';
+import '../modules/store_setting/store_setting_screen/views/store_setting_screen_view.dart';
+import '../modules/store_setting/tax_settings/bindings/store_setting_tax_settings_binding.dart';
+import '../modules/store_setting/tax_settings/views/store_setting_tax_settings_view.dart';
+import '../modules/store_setting/theme/bindings/store_setting_theme_binding.dart';
+import '../modules/store_setting/theme/views/store_setting_theme_view.dart';
+import '../modules/store_setting/whatsapp_contact/bindings/store_setting_whatsapp_contact_binding.dart';
+import '../modules/store_setting/whatsapp_contact/views/store_setting_whatsapp_contact_view.dart';
 
 part 'app_routes.dart';
 
@@ -190,6 +198,26 @@ class AppPages {
       name: _Paths.AUTH_SELECTED_CURRENCY,
       page: () => const AuthSelectedCurrencyView(),
       binding: AuthSelectedCurrencyBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_THEME,
+      page: () => const StoreSettingThemeView(),
+      binding: StoreSettingThemeBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_SETUP_PAYMENTS,
+      page: () => const StoreSettingSetupPaymentsView(),
+      binding: StoreSettingSetupPaymentsBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_WHATSAPP_CONTACT,
+      page: () => const StoreSettingWhatsappContactView(),
+      binding: StoreSettingWhatsappContactBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_TAX_SETTINGS,
+      page: () => const StoreSettingTaxSettingsView(),
+      binding: StoreSettingTaxSettingsBinding(),
     ),
   ];
 }

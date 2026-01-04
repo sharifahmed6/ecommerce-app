@@ -165,7 +165,7 @@ class OrderScreenController extends GetxController {
       case 'Delivered':
         return Color(0xffDCFCE7);
       case 'Cancelled':
-        return Color(0xffFEF9C2);
+        return Color(0xffFFE2E2);
       default:
         return Color(0xffFFE2E2);
     }
@@ -209,5 +209,107 @@ class OrderScreenController extends GetxController {
       backgroundColor: Colors.transparent,
     );
   }
+  final List<Map<String, dynamic>> reviewsList = [
+    {
+      "name": "William Jones",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.7,
+      "time": "12 mins ago",
+      "comment":
+      "Lorem ipsum dolor sit amet consectetur. Ac adipiscing at sit aliquam.",
+      "images": [
+        "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+        "https://picsum.photos/200/150?random=2",
+      ],
+    },
+    {
+      "name": "Helie Hales",
+      "image": "assets/images/conversion_rate.png",
+      "rating": 4.8,
+      "time": "1 day ago",
+      "comment":
+      "Lorem ipsum dolor sit amet consectetur. Ac adipiscing at sit aliquam.",
+      "images": [],
+    },
+    {
+      "name": "Bell James",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.9,
+      "time": "1 week ago",
+      "comment":
+      "Lorem ipsum dolor sit amet consectetur. Ac adipiscing at sit aliquam.",
+      "images": [],
+    },
+    {
+      "name": "Sophia Turner",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.6,
+      "time": "2 days ago",
+      "comment":
+      "Very good product quality and fast delivery.",
+      "images": [
+        "https://picsum.photos/200/150?random=3",
+      ],
+    },
+    {
+      "name": "Liam Brown",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.5,
+      "time": "3 days ago",
+      "comment":
+      "Satisfied with the service. Recommended!",
+      "images": [],
+    },
+    {
+      "name": "Emma Watson",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.9,
+      "time": "5 days ago",
+      "comment":
+      "Amazing experience. Will buy again.",
+      "images": [
+        "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+        "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      ],
+    },
+    {
+      "name": "Noah Smith",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.4,
+      "time": "1 week ago",
+      "comment":
+      "Good but delivery was a bit late.",
+      "images": [],
+    },
+    {
+      "name": "Olivia Green",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.8,
+      "time": "2 weeks ago",
+      "comment":
+      "Loved the packaging and quality.",
+      "images": [],
+    },
+    {
+      "name": "James Miller",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 4.3,
+      "time": "3 weeks ago",
+      "comment":
+      "Decent product for the price.",
+      "images": [],
+    },
+    {
+      "name": "Ava Johnson",
+      "image": "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      "rating": 5.0,
+      "time": "1 month ago",
+      "comment":
+      "Excellent! Highly recommended.",
+      "images": [
+        "assets/images/62b2de863e5c02d1c4d27a7ec3537a08183734bc.jpg",
+      ],
+    },
+  ];
 
 }

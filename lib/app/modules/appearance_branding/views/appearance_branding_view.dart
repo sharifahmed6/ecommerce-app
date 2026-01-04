@@ -53,8 +53,8 @@ class AppearanceBrandingView extends GetView<AppearanceBrandingController> {
               _title('Store Banner'),
               _uploadBox('Upload Store Banner (Optional)'),
 
-              _title('Layout Style'),
-              _selectTile('Select Template'),
+         /*     _title('Layout Style'),
+              _selectTile('Select Template'),*/
               SizedBox(height: 24.h),
 
               /// Update Button
@@ -126,33 +126,31 @@ class AppearanceBrandingView extends GetView<AppearanceBrandingController> {
   }
 
   Widget _colorRow(String label, Rx<Color> color) {
-    return Obx(
-      () => Container(
-        height: 48.h,
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
-        decoration: _inputBox(),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: Color(0xff0052FF).withAlpha((2.56 * 20).toInt()),
-              child: Image.asset('assets/images/colorAppearence.png'),
-            ),
-            SizedBox(width: 8.w),
-            Text(label),
-            const Spacer(),
-            TextButton(
-              style: TextButton.styleFrom(
-                backgroundColor: Color(0xff0052FF),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
-                foregroundColor: Colors.white,
+    return Container(
+      height: 48.h,
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      decoration: _inputBox(),
+      child: Row(
+        children: [
+          CircleAvatar(
+            backgroundColor: Color(0xff0052FF).withAlpha((2.56 * 20).toInt()),
+            child: Image.asset('assets/images/colorAppearence.png'),
+          ),
+          SizedBox(width: 8.w),
+          Text(label),
+          const Spacer(),
+          TextButton(
+            style: TextButton.styleFrom(
+              backgroundColor: Color(0xff0052FF),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4.r),
               ),
-              onPressed: () {},
-              child: const Text('Pick'),
+              foregroundColor: Colors.white,
             ),
-          ],
-        ),
+            onPressed: () {},
+            child: const Text('Pick'),
+          ),
+        ],
       ),
     );
   }
@@ -187,7 +185,7 @@ class AppearanceBrandingView extends GetView<AppearanceBrandingController> {
         children: [
           CircleAvatar(
             backgroundColor: Color(0xff0052FF).withAlpha((2.56 * 20).toInt()),
-              child: Image.asset('assets/images/layout_icon.png')
+            child: Image.asset('assets/images/layout_icon.png'),
           ),
           SizedBox(width: 8.w),
           Text(text),

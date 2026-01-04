@@ -30,14 +30,22 @@ class StoreSettingScreenView extends GetView<StoreSettingScreenController> {
               _tile('Edit Profile',onTap: (){
                 Get.toNamed(Routes.EDIT_PROFILE);
               }),
-              _tile('Theme'),
+              _tile('Theme',onTap: (){
+                Get.toNamed(Routes.STORE_SETTING_THEME);
+              }),
               _tile('App Language'),
               _tile('Appearance & Branding',onTap: (){
                 Get.toNamed(Routes.APPEARANCE_BRANDING);
               }),
-              _tile('Setup Payments'),
-              _tile('Whatsapp Button'),
-              _tile('Tax settings'),
+              _tile('Setup Payments',onTap: (){
+                Get.toNamed(Routes.STORE_SETTING_SETUP_PAYMENTS);
+              }),
+              _tile('Whatsapp Button',onTap: (){
+                Get.toNamed(Routes.STORE_SETTING_WHATSAPP_CONTACT);
+              }),
+              _tile('Tax settings',onTap: (){
+                Get.toNamed(Routes.STORE_SETTING_TAX_SETTINGS);
+              }),
               _tile('Shipping/Delivery Settings'),
               _tile('Domain settings'),
               _tile('Social Media Links'),
