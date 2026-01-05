@@ -32,13 +32,41 @@ class MyApp extends StatelessWidget {
             /// Light Theme
             theme: ThemeData(
               scaffoldBackgroundColor: Colors.white,
-              brightness: Brightness.light,
               appBarTheme: AppBarTheme(
                 backgroundColor: Colors.white,
+                elevation: 0,
+                scrolledUnderElevation: 0,
                 systemOverlayStyle: SystemUiOverlayStyle(
                   statusBarColor: Colors.white,
+                  statusBarBrightness: Brightness.light,
                   statusBarIconBrightness: Brightness.dark,
                 ),
+              ),
+              inputDecorationTheme: InputDecorationThemeData(
+                contentPadding: EdgeInsets.all(13.w),
+                hintStyle: GoogleFonts.inter(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff636F85),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(11.r),
+                  borderSide: BorderSide(color: Color(0xffD1D6DB)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(11.r),
+                  borderSide: BorderSide(color: Color(0xffD1D6DB)),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(11.r),
+                  borderSide: BorderSide(color: Color(0xffD1D6DB)),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(11.r),
+                  borderSide: BorderSide(color: Colors.red),
+                ),
+                filled: true,
+                fillColor: Colors.white,
               ),
             ),
             darkTheme: ThemeData(

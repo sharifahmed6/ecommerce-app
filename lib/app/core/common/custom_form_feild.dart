@@ -35,10 +35,11 @@ class CustomFormFeild extends StatelessWidget {
       decoration: InputDecoration(
         suffixIcon: GestureDetector(
           onTap: onChange,
-            child: Icon(obsecureIcon)
+            child: Icon(obsecureIcon,color: const Color(0xff64748B),)
         ),
         prefixIcon: _prefixWidget(),
         hint: TextTitleSmall(text: text, color: const Color(0xff636F85)),
+        contentPadding: EdgeInsets.all(16.w),
       ),
     );
   }

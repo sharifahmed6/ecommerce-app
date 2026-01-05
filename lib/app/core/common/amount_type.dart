@@ -1,0 +1,1 @@
+enum AmountType { percent, dollar }

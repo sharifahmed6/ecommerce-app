@@ -35,6 +35,14 @@ abstract class Routes {
   static const STORE_SETTING_WHATSAPP_CONTACT =
       _Paths.STORE_SETTING_WHATSAPP_CONTACT;
   static const STORE_SETTING_TAX_SETTINGS = _Paths.STORE_SETTING_TAX_SETTINGS;
+  static const STORE_SETTING_SHIPPING_AND_DELIVERY =
+      _Paths.STORE_SETTING_SHIPPING_AND_DELIVERY;
+  static const STORE_SETTING_DOMAIN_SETTINGS =
+      _Paths.STORE_SETTING_DOMAIN_SETTINGS;
+  static const STORE_SETTING_SOCIAL_LINKS = _Paths.STORE_SETTING_SOCIAL_LINKS;
+  static const STORE_SETTING_ACCOUNT_ACTIVITY =
+      _Paths.STORE_SETTING_ACCOUNT_ACTIVITY;
+  static const STORE_SETTING_CHANGE_PASSWORD = _Paths.STORE_SETTING_CHANGE_PASSWORD;
 }
 
 abstract class _Paths {
@@ -69,4 +77,9 @@ abstract class _Paths {
   static const STORE_SETTING_SETUP_PAYMENTS = '/setup-payments';
   static const STORE_SETTING_WHATSAPP_CONTACT = '/whatsapp-contact';
   static const STORE_SETTING_TAX_SETTINGS = '/tax-settings';
+  static const STORE_SETTING_SHIPPING_AND_DELIVERY = '/shipping-and-delivery';
+  static const STORE_SETTING_DOMAIN_SETTINGS = '/domain-settings';
+  static const STORE_SETTING_SOCIAL_LINKS = '/social-links';
+  static const STORE_SETTING_ACCOUNT_ACTIVITY = '/account-activity';
+  static const STORE_SETTING_CHANGE_PASSWORD = '/change-password';
 }

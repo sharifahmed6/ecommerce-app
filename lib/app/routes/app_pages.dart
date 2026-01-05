@@ -50,8 +50,18 @@ import '../modules/profile_screen/bindings/profile_screen_binding.dart';
 import '../modules/profile_screen/views/profile_screen_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
+import '../modules/store_setting/account_activity/bindings/store_setting_account_activity_binding.dart';
+import '../modules/store_setting/account_activity/views/store_setting_account_activity_view.dart';
+import '../modules/store_setting/change_password/bindings/store_setting_change_password_binding.dart';
+import '../modules/store_setting/change_password/views/store_setting_change_password_view.dart';
+import '../modules/store_setting/domain_settings/bindings/store_setting_domain_settings_binding.dart';
+import '../modules/store_setting/domain_settings/views/store_setting_domain_settings_view.dart';
 import '../modules/store_setting/setup_payments/bindings/store_setting_setup_payments_binding.dart';
 import '../modules/store_setting/setup_payments/views/store_setting_setup_payments_view.dart';
+import '../modules/store_setting/shipping_and_delivery/bindings/store_setting_shipping_and_delivery_binding.dart';
+import '../modules/store_setting/shipping_and_delivery/views/store_setting_shipping_and_delivery_view.dart';
+import '../modules/store_setting/social_links/bindings/store_setting_social_links_binding.dart';
+import '../modules/store_setting/social_links/views/store_setting_social_links_view.dart';
 import '../modules/store_setting/store_setting_screen/bindings/store_setting_screen_binding.dart';
 import '../modules/store_setting/store_setting_screen/views/store_setting_screen_view.dart';
 import '../modules/store_setting/tax_settings/bindings/store_setting_tax_settings_binding.dart';
@@ -218,6 +228,31 @@ class AppPages {
       name: _Paths.STORE_SETTING_TAX_SETTINGS,
       page: () => const StoreSettingTaxSettingsView(),
       binding: StoreSettingTaxSettingsBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_SHIPPING_AND_DELIVERY,
+      page: () => const StoreSettingShippingAndDeliveryView(),
+      binding: StoreSettingShippingAndDeliveryBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_DOMAIN_SETTINGS,
+      page: () => const StoreSettingDomainSettingsView(),
+      binding: StoreSettingDomainSettingsBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_SOCIAL_LINKS,
+      page: () => const StoreSettingSocialLinksView(),
+      binding: StoreSettingSocialLinksBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_ACCOUNT_ACTIVITY,
+      page: () => const StoreSettingAccountActivityView(),
+      binding: StoreSettingAccountActivityBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_CHANGE_PASSWORD,
+      page: () => const StoreSettingChangePasswordView(),
+      binding: StoreSettingChangePasswordBinding(),
     ),
   ];
 }
