@@ -21,53 +21,54 @@ class WalletView extends GetView<WalletController> {
         ),
         centerTitle: false,
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _balenceCard(),
-            SizedBox(height: 16.h),
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
-                borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(
-                  color: Color(0xff0052FF).withAlpha((2.56 * 40).toInt()),
-                  width: 1.w,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(16.0.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _balenceCard(),
+              SizedBox(height: 16.h),
+              Container(
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(
+                  color: Color(0xff0052FF).withAlpha((2.56 * 10).toInt()),
+                  borderRadius: BorderRadius.circular(10.r),
+                  border: Border.all(
+                    color: Color(0xff0052FF).withAlpha((2.56 * 40).toInt()),
+                    width: 1.w,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    TextTitleSmall(
+                      text: '💡 Need More Tokens?',
+                      fontWeight: FontWeight.w600,
+                    ),
+                    SizedBox(height: 10.h),
+                    TextTitleSmall(
+                      text: 'Recharge your wallet on the web',
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xff636F85),
+                    ),
+                    SizedBox(height: 10.h),
+                    CustomButton(
+                      text: 'Open portal.mashop.app',
+                      textColor: Color(0xffFFFFFF),
+                      image: Image.asset('assets/images/portal.png'),
+                    ),
+                  ],
                 ),
               ),
-              child: Column(
-                children: [
-                  TextTitleSmall(
-                    text: '💡 Need More Tokens?',
-                    fontWeight: FontWeight.w600,
-                  ),
-                  SizedBox(height: 10.h),
-                  TextTitleSmall(
-                    text: 'Recharge your wallet on the web',
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xff636F85),
-                  ),
-                  SizedBox(height: 10.h),
-                  CustomButton(
-                    text: 'Open portal.mashop.app',
-                    textColor: Color(0xffFFFFFF),
-                    image: Image.asset('assets/images/portal.png'),
-                  ),
-                ],
+              SizedBox(height: 16.h),
+              TextTitleSmall(
+                text: 'Transaction History',
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
               ),
-            ),
-            SizedBox(height: 16.h),
-            TextTitleSmall(
-              text: 'Transaction History',
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-            ),
-            SizedBox(height: 16.h),
-            Expanded(
-              child: ListView.separated(
+              SizedBox(height: 16.h),
+              ListView.separated(
+                shrinkWrap:  true,
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return Container(
@@ -140,8 +141,8 @@ class WalletView extends GetView<WalletController> {
                 },
                 itemCount: 15,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
