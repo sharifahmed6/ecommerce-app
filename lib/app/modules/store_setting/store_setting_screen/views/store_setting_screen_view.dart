@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mhd221_app/app/core/common/custom_button.dart';
 import 'package:mhd221_app/app/core/common/text_title_small.dart';
 import 'package:mhd221_app/app/routes/app_pages.dart';
 
@@ -34,7 +35,9 @@ class StoreSettingScreenView extends GetView<StoreSettingScreenController> {
               _tile('Theme',onTap: (){
                 Get.toNamed(Routes.STORE_SETTING_THEME);
               }),
-              _tile('App Language'),
+              _tile('App Language',onTap: (){
+                Get.toNamed(Routes.STORE_SETTING_APP_LANGUAGE);
+              }),
               _tile('Appearance & Branding',onTap: (){
                 Get.toNamed(Routes.APPEARANCE_BRANDING);
               }),
@@ -166,6 +169,7 @@ class StoreSettingScreenView extends GetView<StoreSettingScreenController> {
   void _deleteAccount() {
     Get.dialog(
       Dialog(
+        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.r),
         ),
@@ -195,54 +199,19 @@ class StoreSettingScreenView extends GetView<StoreSettingScreenController> {
               TextTitleSmall(text: 'Your data will be deleted and\ncannot be recovered.',fontSize: 16,fontWeight: FontWeight.w600,color: Color(0xff000000).withAlpha((2.56 * 81).toInt()),textAlign: TextAlign.center,),
               SizedBox(height: 20.h),
               // Yes Delete
-              SizedBox(
-                width: double.infinity,
-                height: 44.h,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff0052FF),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                  ),
-                  onPressed: () {
+              CustomButton(
+                  text: 'Yes Delete',
+                onTap: () {
                     Get.back();
-                  },
-                  child: Text(
-                    'Yes Delete',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                },
               ),
-
               SizedBox(height: 10.h),
-
               // No
-              SizedBox(
-                width: double.infinity,
-                height: 44.h,
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xffE5E7EB)),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                  ),
-                  onPressed: () {
-                    Get.back();
-                  },
-                  child: Text(
-                    'No',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xff111827),
-                    ),
-                  ),
-                ),
-              ),
+              CustomButton(
+                onTap: () {
+                  Get.back();
+                },
+                text: 'No',borderColor: Color(0xff6A7381),backgroundColor: Color(0xffFFFFFF),textColor: Color(0xff1E1E1E),)
             ],
           ),
         ),

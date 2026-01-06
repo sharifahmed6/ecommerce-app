@@ -42,6 +42,8 @@ import '../modules/onboarding_screen/bindings/onboarding_screen_binding.dart';
 import '../modules/onboarding_screen/views/onboarding_screen_view.dart';
 import '../modules/order_screen/bindings/order_screen_binding.dart';
 import '../modules/order_screen/views/order_screen_view.dart';
+import '../modules/payments/bindings/payments_binding.dart';
+import '../modules/payments/views/payments_view.dart';
 import '../modules/product_edit/bindings/product_edit_binding.dart';
 import '../modules/product_edit/views/product_edit_view.dart';
 import '../modules/product_screen/bindings/product_screen_binding.dart';
@@ -52,6 +54,8 @@ import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 import '../modules/store_setting/account_activity/bindings/store_setting_account_activity_binding.dart';
 import '../modules/store_setting/account_activity/views/store_setting_account_activity_view.dart';
+import '../modules/store_setting/app_language/bindings/store_setting_app_language_binding.dart';
+import '../modules/store_setting/app_language/views/store_setting_app_language_view.dart';
 import '../modules/store_setting/change_password/bindings/store_setting_change_password_binding.dart';
 import '../modules/store_setting/change_password/views/store_setting_change_password_view.dart';
 import '../modules/store_setting/domain_settings/bindings/store_setting_domain_settings_binding.dart';
@@ -70,6 +74,8 @@ import '../modules/store_setting/theme/bindings/store_setting_theme_binding.dart
 import '../modules/store_setting/theme/views/store_setting_theme_view.dart';
 import '../modules/store_setting/whatsapp_contact/bindings/store_setting_whatsapp_contact_binding.dart';
 import '../modules/store_setting/whatsapp_contact/views/store_setting_whatsapp_contact_view.dart';
+import '../modules/wallet/bindings/wallet_binding.dart';
+import '../modules/wallet/views/wallet_view.dart';
 
 part 'app_routes.dart';
 
@@ -253,6 +259,21 @@ class AppPages {
       name: _Paths.STORE_SETTING_CHANGE_PASSWORD,
       page: () => const StoreSettingChangePasswordView(),
       binding: StoreSettingChangePasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.STORE_SETTING_APP_LANGUAGE,
+      page: () => const StoreSettingAppLanguageView(),
+      binding: StoreSettingAppLanguageBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENTS,
+      page: () => const PaymentsView(),
+      binding: PaymentsBinding(),
+    ),
+    GetPage(
+      name: _Paths.WALLET,
+      page: () => const WalletView(),
+      binding: WalletBinding(),
     ),
   ];
 }

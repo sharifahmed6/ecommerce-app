@@ -42,7 +42,11 @@ abstract class Routes {
   static const STORE_SETTING_SOCIAL_LINKS = _Paths.STORE_SETTING_SOCIAL_LINKS;
   static const STORE_SETTING_ACCOUNT_ACTIVITY =
       _Paths.STORE_SETTING_ACCOUNT_ACTIVITY;
-  static const STORE_SETTING_CHANGE_PASSWORD = _Paths.STORE_SETTING_CHANGE_PASSWORD;
+  static const STORE_SETTING_CHANGE_PASSWORD =
+      _Paths.STORE_SETTING_CHANGE_PASSWORD;
+  static const STORE_SETTING_APP_LANGUAGE = _Paths.STORE_SETTING_APP_LANGUAGE;
+  static const PAYMENTS = _Paths.PAYMENTS;
+  static const WALLET = _Paths.WALLET;
 }
 
 abstract class _Paths {
@@ -82,4 +86,7 @@ abstract class _Paths {
   static const STORE_SETTING_SOCIAL_LINKS = '/social-links';
   static const STORE_SETTING_ACCOUNT_ACTIVITY = '/account-activity';
   static const STORE_SETTING_CHANGE_PASSWORD = '/change-password';
+  static const STORE_SETTING_APP_LANGUAGE = '/app-language';
+  static const PAYMENTS = '/payments';
+  static const WALLET = '/wallet';
 }

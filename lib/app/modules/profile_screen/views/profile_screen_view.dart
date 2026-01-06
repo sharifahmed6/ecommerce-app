@@ -24,7 +24,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
               children: [
                 // Header Section with white background
                 Container(
-                  padding: EdgeInsets.all(24),
+                  padding: EdgeInsets.all(24.w),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10.r),
@@ -113,7 +113,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     ],
                   ),
                   child: _buildMenuItem(
-                    icon: Icons.store_outlined,
+                    icon: 'assets/images/store_setting.png',
                     title: 'Store Settings',
                     subtitle: 'Read-only access',
                     iconBg: Color(0xFFE3F2FD),
@@ -127,7 +127,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                 SizedBox(height: 8),
 
                 // Subscriptions Section
-                _buildSectionHeader('Subscriptions'),
+                _buildSectionHeader('Wallet Plan'),
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -141,12 +141,14 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     ],
                   ),
                   child: _buildMenuItem(
-                    icon: Icons.credit_card_outlined,
-                    title: 'Pricing Plans Management',
-                    subtitle: 'Plans & Billing',
+                    icon: 'assets/images/wallet.png',
+                    title: 'Wallet',
+                    subtitle: '18.5 Token',
                     iconBg: Color(0xFFE3F2FD),
                     iconColor: Color(0xFF2196F3),
-                    onTap: controller.navigateToPricingPlans,
+                    onTap: (){
+                      Get.toNamed(Routes.WALLET);
+                    },
                   ),
                 ),
 
@@ -167,11 +169,13 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     ],
                   ),
                   child: _buildMenuItem(
-                    icon: Icons.account_balance_wallet_outlined,
-                    title: 'Total Earnings',
+                    icon: 'assets/images/payments.png',
+                    title: 'Payments',
                     iconBg: Color(0xFFE3F2FD),
                     iconColor: Color(0xFF2196F3),
-                    onTap: controller.navigateToTotalEarnings,
+                    onTap: (){
+                      Get.toNamed(Routes.PAYMENTS);
+                    },
                   ),
                 ),
 
@@ -194,7 +198,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                   child: Column(
                     children: [
                       _buildMenuItem(
-                        icon: Icons.description_outlined,
+                        icon: 'assets/images/terms.png',
                         title: 'Terms & Conditions',
                         iconBg: Color(0xFF2196F3),
                         iconColor: Colors.white,
@@ -202,7 +206,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                         showDivider: true,
                       ),
                       _buildMenuItem(
-                        icon: Icons.privacy_tip_outlined,
+                        icon: 'assets/images/privacy_policy.png',
                         title: 'Privacy Policy',
                         iconBg: Color(0xFF2196F3),
                         iconColor: Colors.white,
@@ -210,7 +214,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                         showDivider: true,
                       ),
                       _buildMenuItem(
-                        icon: Icons.refresh,
+                        icon: 'assets/images/refund.png',
                         title: 'Refund Policy',
                         iconBg: Color(0xFF2196F3),
                         iconColor: Colors.white,
@@ -218,7 +222,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                         showDivider: true,
                       ),
                       _buildMenuItem(
-                        icon: Icons.help_outline,
+                        icon: 'assets/images/faqs.png',
                         title: 'FAQs',
                         iconBg: Color(0xFF2196F3),
                         iconColor: Colors.white,
@@ -245,7 +249,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     ],
                   ),
                   child: _buildMenuItem(
-                    icon: Icons.logout,
+                    icon: 'assets/images/logout.png',
                     title: 'Logout',
                     iconBg: Color(0xFFFFEBEE),
                     iconColor: Color(0xFFE53935),
@@ -268,7 +272,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
   }
 
   Widget _buildMenuItem({
-    required IconData icon,
+    required String icon,
     required String title,
     String? subtitle,
     required Color iconBg,
@@ -292,11 +296,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     color: iconBg,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    icon,
-                    size: 22,
-                    color: iconColor,
-                  ),
+                  child: Image.asset(icon),
                 ),
                 SizedBox(width: 16),
                 // Title and Subtitle
