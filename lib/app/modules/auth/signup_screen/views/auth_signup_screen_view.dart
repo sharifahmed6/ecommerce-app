@@ -26,7 +26,7 @@ class AuthSignupScreenView extends GetView<AuthSignupScreenController> {
           Positioned.fill(
             child: FractionallySizedBox(
               alignment: Alignment.topCenter,
-              heightFactor: 0.30,
+              heightFactor: 0.25,
               child: Container(
                 color: const Color(0xff0052FF),
                 child: Center(
@@ -81,6 +81,7 @@ class AuthSignupScreenView extends GetView<AuthSignupScreenController> {
                        onChange: (){
                          controller.passwordObSecureText.value = !controller.passwordObSecureText.value;
                        },
+                       maxLine: 1,
                      )),
                       SizedBox(height: screenHeight * 0.01),
                       TextTitleSmall(text: 'Confirm Password'),
@@ -95,6 +96,7 @@ class AuthSignupScreenView extends GetView<AuthSignupScreenController> {
                         onChange: (){
                           controller.confirmPasswordObSecureText.value = !controller.confirmPasswordObSecureText.value;
                         },
+                        maxLine: 1,
                       )),
                       SizedBox(height: screenHeight * 0.016),
                       Obx(()=> Row(

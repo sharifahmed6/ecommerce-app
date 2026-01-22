@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -30,7 +31,6 @@ class ProductEditView extends GetView<ProductEditController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             _label('Product Title'),
             CustomFormFeild(text: 'Enter your Product Title'),
             SizedBox(height: 12.h),
@@ -49,7 +49,7 @@ class ProductEditView extends GetView<ProductEditController> {
                   child: Row(
                     spacing: 4.w,
                     children: [
-                     SvgPicture.asset('assets/images/ai_generate.svg'),
+                      SvgPicture.asset('assets/images/ai_generate.svg'),
                       TextTitleSmall(
                         text: 'Generate with Al (0.5 Token)',
                         fontSize: 12,
@@ -63,12 +63,13 @@ class ProductEditView extends GetView<ProductEditController> {
             ),
             SizedBox(height: 12.h),
             CustomFormFeild(
-                text: 'Lorem ipsum dolor sit amet consectetur.',
+              text: 'Lorem ipsum dolor sit amet consectetur.',
               maxLine: 3,
             ),
             SizedBox(height: 8.h),
             TextTitleSmall(
-                text: '💡 Manual description is FREE. AI generation costs 0.5 Token.',
+              text:
+                  '💡 Manual description is FREE. AI generation costs 0.5 Token.',
               color: Color(0xff636F85),
               fontSize: 12,
             ),
@@ -76,47 +77,37 @@ class ProductEditView extends GetView<ProductEditController> {
             _label('Price'),
             SizedBox(height: 12.h),
             CustomFormFeild(text: '50.99'),
+
             /// Offer Discount
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text('Offer Discount'),
-                Obx(() => Switch(
-                  activeThumbColor: Color(0xff0052FF),
-                  inactiveThumbColor: Colors.grey,
-                  value: controller.offerDiscount.value,
-                  onChanged: controller.toggleDiscount,
-                )),
+                Obx(
+                  () => Switch(
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: Color(0xff0052FF),
+                    inactiveTrackColor: Colors.grey,
+                    inactiveThumbColor: Colors.white,
+                    value: controller.offerDiscount.value,
+                    onChanged: controller.toggleDiscount,
+                  ),
+                ),
               ],
             ),
-            Obx(() => controller.offerDiscount.value
-                ? CustomFormFeild(text: '50',)
-                : const SizedBox()),
+            Obx(
+              () => controller.offerDiscount.value
+                  ? CustomFormFeild(text: '50')
+                  : const SizedBox(),
+            ),
             SizedBox(height: 12.h),
-
             /// Size Offering
             _productSizeBar(context),
-            _label('Size Offering'),
             SizedBox(height: 16.h),
-
-            /// Color Options
-            _label('Color Options'),
-
-
-            SizedBox(height: 16.h),
-
-            /// Size Chips
-            _label('Size'),
-
-
-            SizedBox(height: 16.h),
-
             /// Upload Images
             _label('Add Images'),
             _uploadBox(),
-
             SizedBox(height: 16.h),
-
             /// Category
             _label('Category'),
             GestureDetector(
@@ -127,12 +118,14 @@ class ProductEditView extends GetView<ProductEditController> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Obx(() => Text(
-                      controller.category.value.isEmpty
-                          ? 'Enter your Category'
-                          : controller.category.value,
-                      style: const TextStyle(color: Colors.grey),
-                    )),
+                    Obx(
+                      () => Text(
+                        controller.category.value.isEmpty
+                            ? 'Enter your Category'
+                            : controller.category.value,
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ),
                     const Icon(Icons.keyboard_arrow_down),
                   ],
                 ),
@@ -147,32 +140,42 @@ class ProductEditView extends GetView<ProductEditController> {
             /// Stock
             Row(
               children: [
-                Obx(() => Switch(
-                  value: controller.inStock.value,
-                  onChanged: (v) => controller.inStock.value = v,
-                )),
-                Obx(() => Text(
-                  controller.inStock.value ? 'In Stock' : 'Out of stock',
-                )),
+                Obx(
+                  () => Switch(
+                    inactiveTrackColor: Color(0xff94A3B8),
+                    inactiveThumbColor: Colors.white,
+                    activeTrackColor: Color(0xff0052FF),
+                    activeThumbColor: Colors.white,
+                    value: controller.inStock.value,
+                    onChanged: (v) => controller.inStock.value = v,
+                  ),
+                ),
+                 Text(
+                   'In Stock',
+                  ),
+                SizedBox(width: 20.w,),
+                Obx(
+                      () => Switch(
+                        inactiveTrackColor: Color(0xff94A3B8),
+                       inactiveThumbColor: Colors.white,
+                    activeTrackColor: Color(0xff0052FF),
+                    activeThumbColor: Colors.white,
+                    value: controller.inStock.value,
+                    onChanged: (v) => controller.inStock.value = v,
+                  ),
+                ),
+                Text(
+                  'Out of stock',
+                ),
               ],
             ),
 
             SizedBox(height: 24.h),
 
             /// Save Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                onPressed: () {},
-                child: const Text('Save Product'),
-              ),
+            CustomButton(
+                text: 'Save Product',
+              radius: 10,
             ),
           ],
         ),
@@ -182,61 +185,329 @@ class ProductEditView extends GetView<ProductEditController> {
 
   Widget _productSizeBar(context) {
     return Column(
-            children: [
-              // ---------- Top Filter Tabs ----------
-              Obx(() => Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(3, (index) {
-                  final texts = [
-                    'Small',
-                    'Medium',
-                    'Large',
-                  ];
+      children: [
+        // ---------- Top Filter Tabs ----------
+        Obx(
+          () => Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: List.generate(3, (index) {
+              final texts = ['Small', 'Medium', 'Large'];
 
-                  return GestureDetector(
-                    onTap: (){
-                      controller.changeIndex(index);
-                      showSmallDialog(context);
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(right: 8.w),
-                      padding: EdgeInsets.symmetric(horizontal: 25.w, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: controller.selectedIndex.value == index
-                            ? Colors.white
-                            : Colors.white,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: controller.selectedIndex.value == index
-                              ? const Color(0xff0052FF)
-                              : const Color(0xffD1D6DB),
-                        ),
-                      ),
-                      child: TextTitleSmall(
-                        text: texts[index],
-                        color: controller.selectedIndex.value == index
-                            ? Color(0xff0052FF)
-                            : const Color(0xff1E1E1E),
-                      ),
+              return GestureDetector(
+                onTap: () {
+                  controller.changeIndex(index);
+                  // showSmallDialog(context);
+                },
+                child: Container(
+                  margin: EdgeInsets.only(right: 8.w),
+                  padding: EdgeInsets.symmetric(horizontal: 25.w, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: controller.selectedIndex.value == index
+                        ? Colors.white
+                        : Colors.white,
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(
+                      color: controller.selectedIndex.value == index
+                          ? const Color(0xff0052FF)
+                          : const Color(0xffD1D6DB),
                     ),
-                  );
-                }),
-              )),
-              SizedBox(height: 16.h),
-              // ---------- CONTENT (IMPORTANT FIX) ----------
-              Obx(() {
-                if (controller.selectedIndex.value == 0) {
-                  return Text('Small.....');
-                } else if(controller.selectedIndex.value == 1){
-                  return Text('Medium.....');
-                }else if(controller.selectedIndex.value == 2){
-                  return Text('Large.....');
-                }else{
-                  return Text('Extra Large.....');
-                }
-              }),
-            ],
-          );
+                  ),
+                  child: TextTitleSmall(
+                    text: texts[index],
+                    color: controller.selectedIndex.value == index
+                        ? Color(0xff0052FF)
+                        : const Color(0xff1E1E1E),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+        SizedBox(height: 16.h),
+        // ---------- CONTENT (IMPORTANT FIX) ----------
+        Obx(() {
+          if (controller.selectedIndex.value == 0) {
+            return Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(12.w),
+              decoration: BoxDecoration(
+                color: Color(0xffF3F4F6),
+                border: BoxBorder.all(color: Color(0xffD1D6DB)),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(12.w),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(
+                            0xff000000,
+                          ).withAlpha((2.56 * 5).toInt()),
+                          blurRadius: 5,
+                          spreadRadius: 0,
+                          offset: Offset(0, 0),
+                        ),
+                      ],
+                    ),
+                    child: Obx((){
+                      if(!controller.showVariantCard.value){
+                        return SizedBox.shrink();
+                      }
+                      return Column(
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 3.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Color(
+                                    0xff0052FF,
+                                  ).withAlpha((2.56 * 10).toInt()),
+                                  borderRadius: BorderRadius.circular(4.r),
+                                ),
+                                child: TextTitleSmall(
+                                  text: 'SMALL',
+                                  color: Color(0xff0052FF),
+                                ),
+                              ),
+                              SizedBox(width: 10.w),
+                              TextTitleSmall(
+                                text:
+                                '${controller.quantityController.value == '' ? '0' : controller.quantityController.value} Items',
+                              ),
+                              Spacer(),
+                              GestureDetector(
+                                onTap: () {},
+                                child: CircleAvatar(
+                                  backgroundColor: Colors.transparent,
+                                  child: SvgPicture.asset(
+                                    'assets/images/delete_icon.svg',
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 8.h),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    TextTitleSmall(
+                                      text: 'Color',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    SizedBox(height: 6.h),
+                                    Obx(() {
+                                      return GestureDetector(
+                                        onTap: () => _openColorPicker(context),
+                                        child: Container(
+                                          height: 45,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                              color: Colors.grey.shade300,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                width: 24,
+                                                height: 24,
+                                                decoration: BoxDecoration(
+                                                  color:
+                                                  controller
+                                                      .selectedColor
+                                                      .value ==
+                                                      ''
+                                                      ? null
+                                                      : controller
+                                                      .selectedColor
+                                                      .value,
+                                                  borderRadius:
+                                                  BorderRadius.circular(4),
+                                                  border: Border.all(
+                                                    color: Colors.grey.shade400,
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width: 10),
+                                              Text(
+                                                controller.hexValue.value == ''
+                                                    ? 'Select'
+                                                    : controller.hexValue.value,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(width: 12.w),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    TextTitleSmall(
+                                      text: 'Size',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    SizedBox(height: 6.h),
+                                    Obx(() {
+                                      return DropdownButtonFormField<String>(
+                                        initialValue:
+                                        controller.selectedSize.value == ''
+                                            ? null
+                                            : controller.selectedSize.value,
+                                        hint: Text('Select'),
+                                        icon: Icon(
+                                          Icons.keyboard_arrow_down_outlined,
+                                        ),
+                                        items: controller.sizeList
+                                            .map(
+                                              (size) => DropdownMenuItem(
+                                            value: size,
+                                            child: Text(size),
+                                          ),
+                                        )
+                                            .toList(),
+                                        onChanged: (value) {
+                                          controller.selectedSize.value = value!;
+                                          controller.tryAutoAddVariant('SMALL');
+                                        },
+                                        decoration: InputDecoration(
+                                          contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 12,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 8.h),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    TextTitleSmall(
+                                      text: 'Quantity',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    SizedBox(height: 6.h),
+                                    TextField(
+                                      decoration: InputDecoration(hintText: '0'),
+                                      onChanged: (value) {
+                                        controller.quantityController.value = value;
+                                        controller.tryAutoAddVariant('SMALL');
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(width: 12.w),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    TextTitleSmall(
+                                      text: 'Available Product',
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    SizedBox(height: 6.h),
+                                    Obx(() {
+                                      return DropdownButtonFormField<String>(
+                                        initialValue:
+                                        controller.availableProduct.value ==
+                                            ''
+                                            ? null
+                                            : controller.availableProduct.value,
+                                        hint: Text('Select'),
+                                        icon: Icon(
+                                          Icons.keyboard_arrow_down_outlined,
+                                        ),
+                                        items: controller.availableProductList
+                                            .map(
+                                              (size) => DropdownMenuItem(
+                                            value: size,
+                                            child: Text(size),
+                                          ),
+                                        )
+                                            .toList(),
+                                        onChanged: (value) {
+                                          controller.availableProduct.value = value!;
+                                          controller.tryAutoAddVariant('SMALL');
+                                        },
+                                        decoration: InputDecoration(
+                                          contentPadding: EdgeInsets.symmetric(
+                                            horizontal: 2.w,
+                                            vertical: 12.h,
+                                          ),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              6,
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      );
+                    }),
+                  ),
+                  SizedBox(height: 16.w),
+                  CustomButton(
+                    text: 'Add variant to small',
+                    icon: Icons.add,
+                    onTap: () {
+                      controller.showVariantCard.value = true;
+                      controller.clearVariantForm();
+                    },
+                  ),
+                ],
+              ),
+            );
+          } else if (controller.selectedIndex.value == 1) {
+            return Text('Medium.....');
+          } else if (controller.selectedIndex.value == 2) {
+            return Text('Large.....');
+          } else {
+            return Text('Extra Large.....');
+          }
+        }),
+      ],
+    );
   }
 
   // ---------------- widgets ----------------
@@ -244,15 +515,15 @@ class ProductEditView extends GetView<ProductEditController> {
   Widget _label(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 6.h),
-      child: Text(
-        text,
-        style: const TextStyle(fontWeight: FontWeight.w600),
-      ),
+      child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
     );
   }
 
-  Widget _input(String hint,
-      {int maxLines = 1, TextInputType keyboardType = TextInputType.text}) {
+  Widget _input(
+    String hint, {
+    int maxLines = 1,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       child: TextField(
@@ -260,9 +531,7 @@ class ProductEditView extends GetView<ProductEditController> {
         keyboardType: keyboardType,
         decoration: InputDecoration(
           hintText: hint,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
     );
@@ -289,10 +558,7 @@ class ProductEditView extends GetView<ProductEditController> {
               style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
             const SizedBox(height: 10),
-            OutlinedButton(
-              onPressed: () {},
-              child: const Text('Choose file'),
-            )
+            OutlinedButton(onPressed: () {}, child: const Text('Choose file')),
           ],
         ),
       ),
@@ -305,6 +571,7 @@ class ProductEditView extends GetView<ProductEditController> {
       border: Border.all(color: const Color(0xffD1D5DB)),
     );
   }
+
   void _openCategorySheet(BuildContext context) {
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
@@ -365,6 +632,7 @@ class ProductEditView extends GetView<ProductEditController> {
       },
     );
   }
+
   void showSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -400,7 +668,8 @@ class ProductEditView extends GetView<ProductEditController> {
                 ),
                 SizedBox(height: 8.h),
                 TextTitleSmall(
-                  text: 'AI will create an engaging product description based on the product name.',
+                  text:
+                      'AI will create an engaging product description based on the product name.',
                   color: Color(0xff636F85),
                   textAlign: TextAlign.center,
                 ),
@@ -419,7 +688,10 @@ class ProductEditView extends GetView<ProductEditController> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.warning_amber_rounded,color: Color(0xff0052FF),),
+                      Icon(
+                        Icons.warning_amber_rounded,
+                        color: Color(0xff0052FF),
+                      ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -432,7 +704,7 @@ class ProductEditView extends GetView<ProductEditController> {
                             color: Color(0xff003CB9),
                           ),
                         ],
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -466,14 +738,72 @@ class ProductEditView extends GetView<ProductEditController> {
       },
     );
   }
+
   void showSmallDialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
       barrierColor: Colors.black.withOpacity(0.2),
       builder: (context) {
-        return  AddAttributes();
-      }
+        return AddAttributes();
+      },
+    );
+  }
+
+  void _openColorPicker(BuildContext context) {
+    Color tempColor = controller.selectedColor.value;
+
+    showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          title: const Text("Pick a color"),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ColorPicker(
+                  pickerColor: controller.selectedColor.value,
+                  onColorChanged: (color) {
+                    tempColor = color;
+                    controller.updateHexFromColor(color);
+                    controller.tryAutoAddVariant('SMALL');
+                  },
+                  enableAlpha: false,
+                  showLabel: false,
+                ),
+
+                SizedBox(height: 12.h),
+                TextTitleSmall(text: 'HEX Color'),
+                SizedBox(height: 8.h),
+
+                /// HEX input
+                Obx(() {
+                  return TextField(
+                    decoration: const InputDecoration(
+                      prefixText: "#",
+                      border: OutlineInputBorder(),
+                    ),
+                    controller: TextEditingController(
+                      text: controller.hexValue.value.replaceAll('#', ''),
+                    ),
+                    onChanged: controller.updateColorFromHex,
+                  );
+                }),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                controller.selectedColor.value = tempColor;
+                Get.back();
+              },
+              child: const Text("Done"),
+            ),
+          ],
+        );
+      },
     );
   }
 }
