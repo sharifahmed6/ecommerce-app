@@ -34,6 +34,8 @@ import '../modules/discount_list_screen/bindings/discount_list_screen_binding.da
 import '../modules/discount_list_screen/views/discount_list_screen_view.dart';
 import '../modules/edit_profile/bindings/edit_profile_binding.dart';
 import '../modules/edit_profile/views/edit_profile_view.dart';
+import '../modules/faq_screen/bindings/faq_screen_binding.dart';
+import '../modules/faq_screen/views/faq_screen_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/notification_screen/bindings/notification_screen_binding.dart';
@@ -44,12 +46,16 @@ import '../modules/order_screen/bindings/order_screen_binding.dart';
 import '../modules/order_screen/views/order_screen_view.dart';
 import '../modules/payments/bindings/payments_binding.dart';
 import '../modules/payments/views/payments_view.dart';
+import '../modules/privacy_policy_screen/bindings/privacy_policy_screen_binding.dart';
+import '../modules/privacy_policy_screen/views/privacy_policy_screen_view.dart';
 import '../modules/product_edit/bindings/product_edit_binding.dart';
 import '../modules/product_edit/views/product_edit_view.dart';
 import '../modules/product_screen/bindings/product_screen_binding.dart';
 import '../modules/product_screen/views/product_screen_view.dart';
 import '../modules/profile_screen/bindings/profile_screen_binding.dart';
 import '../modules/profile_screen/views/profile_screen_view.dart';
+import '../modules/refund_policy/bindings/refund_policy_binding.dart';
+import '../modules/refund_policy/views/refund_policy_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 import '../modules/store_setting/account_activity/bindings/store_setting_account_activity_binding.dart';
@@ -74,6 +80,8 @@ import '../modules/store_setting/theme/bindings/store_setting_theme_binding.dart
 import '../modules/store_setting/theme/views/store_setting_theme_view.dart';
 import '../modules/store_setting/whatsapp_contact/bindings/store_setting_whatsapp_contact_binding.dart';
 import '../modules/store_setting/whatsapp_contact/views/store_setting_whatsapp_contact_view.dart';
+import '../modules/term_condition/bindings/term_condition_binding.dart';
+import '../modules/term_condition/views/term_condition_view.dart';
 import '../modules/wallet/bindings/wallet_binding.dart';
 import '../modules/wallet/views/wallet_view.dart';
 
@@ -274,6 +282,26 @@ class AppPages {
       name: _Paths.WALLET,
       page: () => const WalletView(),
       binding: WalletBinding(),
+    ),
+    GetPage(
+      name: _Paths.TERM_CONDITION,
+      page: () => const TermConditionView(),
+      binding: TermConditionBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRIVACY_POLICY_SCREEN,
+      page: () => const PrivacyPolicyScreenView(),
+      binding: PrivacyPolicyScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.REFUND_POLICY,
+      page: () => const RefundPolicyView(),
+      binding: RefundPolicyBinding(),
+    ),
+    GetPage(
+      name: _Paths.FAQ_SCREEN,
+      page: () => const FaqScreenView(),
+      binding: FaqScreenBinding(),
     ),
   ];
 }

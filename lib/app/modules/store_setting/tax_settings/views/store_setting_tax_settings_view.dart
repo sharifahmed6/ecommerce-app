@@ -121,12 +121,6 @@ class StoreSettingTaxSettingsView
                 imagePath: 'assets/images/menu.png',
               ),
               SizedBox(height: 10.h),
-              Obx(
-                () => Text(
-                  controller.taxMethod.value,
-                  style: GoogleFonts.poppins(color: Color(0xff636F85)),
-                ),
-              ),
             ],
           ),
         ),

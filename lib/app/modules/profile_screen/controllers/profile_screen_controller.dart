@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mhd221_app/app/routes/app_pages.dart';
+
+import '../../term_condition/views/term_condition_view.dart';
 
 class ProfileScreenController extends GetxController {
   void navigateToStoreSettings() {
@@ -15,19 +18,19 @@ class ProfileScreenController extends GetxController {
   }
 
   void navigateToTerms() {
-    Get.snackbar('Terms & Conditions', 'Navigating to Terms & Conditions');
+    Get.toNamed(Routes.TERM_CONDITION);
   }
 
   void navigateToPrivacyPolicy() {
-    Get.snackbar('Privacy Policy', 'Navigating to Privacy Policy');
+    Get.toNamed(Routes.PRIVACY_POLICY_SCREEN);
   }
 
   void navigateToRefundPolicy() {
-    Get.snackbar('Refund Policy', 'Navigating to Refund Policy');
+    Get.toNamed(Routes.REFUND_POLICY);
   }
 
   void navigateToFAQs() {
-    Get.snackbar('FAQs', 'Navigating to FAQs');
+    Get.toNamed(Routes.FAQ_SCREEN);
   }
 
   void logout() {

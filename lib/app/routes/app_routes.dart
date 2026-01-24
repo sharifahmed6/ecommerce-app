@@ -47,6 +47,10 @@ abstract class Routes {
   static const STORE_SETTING_APP_LANGUAGE = _Paths.STORE_SETTING_APP_LANGUAGE;
   static const PAYMENTS = _Paths.PAYMENTS;
   static const WALLET = _Paths.WALLET;
+  static const TERM_CONDITION = _Paths.TERM_CONDITION;
+  static const PRIVACY_POLICY_SCREEN = _Paths.PRIVACY_POLICY_SCREEN;
+  static const REFUND_POLICY = _Paths.REFUND_POLICY;
+  static const FAQ_SCREEN = _Paths.FAQ_SCREEN;
 }
 
 abstract class _Paths {
@@ -89,4 +93,8 @@ abstract class _Paths {
   static const STORE_SETTING_APP_LANGUAGE = '/app-language';
   static const PAYMENTS = '/payments';
   static const WALLET = '/wallet';
+  static const TERM_CONDITION = '/term-condition';
+  static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
+  static const REFUND_POLICY = '/refund-policy';
+  static const FAQ_SCREEN = '/faq-screen';
 }
